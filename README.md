@@ -10,6 +10,10 @@ Honda e Dashboard is an independent app, not affiliated with Honda Motor Co., Lt
 
 ## Changelog
 
+### 2.5.0 - 30 November 2026
+
+The Battery page has a new Range by charge graph: the app's and the car's range at every charge level, how far apart they are and where you are now, on SoC % or usable Ah. A new Mode card shows when the battery is in its cold mode, and Power limits moved up under the graph. Range and energy left now follow how much energy each part of the charge really holds, measured on three cars, and the app learns your own car's battery as you drive.
+
 ### 2.4.7 - 30 November 2026
 
 Small fixes.
