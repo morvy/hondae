@@ -10,6 +10,10 @@ Honda e Dashboard is an independent app, not affiliated with Honda Motor Co., Lt
 
 ## Changelog
 
+### 2.4.7 - 30 November 2026
+
+Small fixes.
+
 ### 2.4.6 - 30 November 2026
 
 New PARKS list on the Battery page's History tab: each time the car stood, how much charge it lost, whether that was a drain or only the gauge settling, and the 12 V battery's own record. A charge with the car switched off is kept for up to a week and finished when you next switch it on, and a finished charge now shows as your last charge, not as one under way. My Honda commands are never sent twice, and a fault scan no longer stops the app when the link drops.
