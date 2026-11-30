@@ -10,6 +10,10 @@ Honda e Dashboard is an independent app, not affiliated with Honda Motor Co., Lt
 
 ## Changelog
 
+### 2.4.6 - 30 November 2026
+
+New PARKS list on the Battery page's History tab: each time the car stood, how much charge it lost, whether that was a drain or only the gauge settling, and the 12 V battery's own record. A charge with the car switched off is kept for up to a week and finished when you next switch it on, and a finished charge now shows as your last charge, not as one under way. My Honda commands are never sent twice, and a fault scan no longer stops the app when the link drops.
+
 ### 2.4.5 - 27 November 2026
 
 A frozen Android Auto dashboard is now caught and redrawn within a few seconds instead of about fifteen. Outside and cabin temperature no longer show a false value while the car wakes up, the battery shows as heating only while its heater draws power, and the 12 V discharge over the last park is named for what it measures.
