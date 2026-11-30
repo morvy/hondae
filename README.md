@@ -10,6 +10,10 @@ Honda e Dashboard is an independent app, not affiliated with Honda Motor Co., Lt
 
 ## Changelog
 
+### 2.5.1 - 1 December 2026
+
+Range by charge draws the car's range with the climate on and off as two lines, so switching the heating no longer bends it, and My Honda+ fills both when connected. Before your first drive the graph uses consumption since the charge. In landscape the tile designer shows your whole dashboard beside its settings, scrolling as the dashboard does. Weak cells shows each line's weakest cell at every reading on a % scale, and when it fell behind once readings cover 1,000 km.
+
 ### 2.5.0 - 30 November 2026
 
 The Battery page has a new Range by charge graph: the app's and the car's range at every charge level, how far apart they are and where you are now, on SoC % or usable Ah. A new Mode card shows when the battery is in its cold mode, and Power limits moved up under the graph. Range and energy left now follow how much energy each part of the charge really holds, measured on three cars, and the app learns your own car's battery as you drive.
