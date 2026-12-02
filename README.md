@@ -10,6 +10,10 @@ Honda e Dashboard is an independent app, not affiliated with Honda Motor Co., Lt
 
 ## Changelog
 
+### 2.5.3 - 2 December 2026
+
+A park in which the car heated or cooled its cabin before your drive is marked pre-heated or pre-cooled on the Battery page's Parks list, with the cabin temperature and the energy it used, instead of being reported as a battery drain. A charge that ended while the app was not connected now shows the battery temperature at its end, not the one from its start.
+
 ### 2.5.2 - 2 December 2026
 
 Times follow your phone's 24-hour setting on the 12 V, ABRP, My Honda+ and Vehicle information pages. The 12 V page shows your latest drive, at the time it ended, without opening the drive log first. With the car off, Range by charge shows the car's figure for the climate both ways instead of a dash.
