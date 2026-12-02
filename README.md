@@ -10,6 +10,10 @@ Honda e Dashboard is an independent app, not affiliated with Honda Motor Co., Lt
 
 ## Changelog
 
+### 2.5.2 - 2 December 2026
+
+Times follow your phone's 24-hour setting on the 12 V, ABRP, My Honda+ and Vehicle information pages. The 12 V page shows your latest drive, at the time it ended, without opening the drive log first. With the car off, Range by charge shows the car's figure for the climate both ways instead of a dash.
+
 ### 2.5.1 - 1 December 2026
 
 Range by charge draws the car's range with the climate on and off as two lines, so switching the heating no longer bends it, and My Honda+ fills both when connected. Before your first drive the graph uses consumption since the charge. In landscape the tile designer shows your whole dashboard beside its settings, scrolling as the dashboard does. Weak cells shows each line's weakest cell at every reading on a % scale, and when it fell behind once readings cover 1,000 km.
