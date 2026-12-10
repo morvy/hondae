@@ -10,6 +10,10 @@ Honda e Dashboard is an independent app, not affiliated with Honda Motor Co., Lt
 
 ## Changelog
 
+### 2.6.1 - 10 December 2026
+
+With the phone on its side, the dashboard now fills the whole screen: the status bar, the navigation bar and the app's own bars step aside, so the tiles get the room. Swipe in from an edge to see the system bars for a moment, long-press a tile to edit, or swipe sideways to another page, where the bars come back.
+
 ### 2.6.0 - 10 December 2026
 
 My Honda+ settings have a new Bluetooth & Digital Key group: near the car, Lock and Unlock go over Bluetooth, with Charge lid and Close windows beside them, and Digital Key lets the phone unlock and start the car with a tap and your Start PIN. A dashboard tile's gauge bar can now fill to another reading, such as a charge bar on the 12 V tile. The Drive log can import drives exported from evDash; they appear in the list marked EVDASH.
