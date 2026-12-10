@@ -10,6 +10,10 @@ Honda e Dashboard is an independent app, not affiliated with Honda Motor Co., Lt
 
 ## Changelog
 
+### 2.6.0 - 10 December 2026
+
+My Honda+ settings have a new Bluetooth & Digital Key group: near the car, Lock and Unlock go over Bluetooth, with Charge lid and Close windows beside them, and Digital Key lets the phone unlock and start the car with a tap and your Start PIN. A dashboard tile's gauge bar can now fill to another reading, such as a charge bar on the 12 V tile. The Drive log can import drives exported from evDash; they appear in the list marked EVDASH.
+
 ### 2.5.3 - 2 December 2026
 
 A park in which the car heated or cooled its cabin before your drive is marked pre-heated or pre-cooled on the Battery page's Parks list, with the cabin temperature and the energy it used, instead of being reported as a battery drain. A charge that ended while the app was not connected now shows the battery temperature at its end, not the one from its start.
