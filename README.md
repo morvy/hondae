@@ -10,6 +10,10 @@ Honda e Dashboard is an independent app, not affiliated with Honda Motor Co., Lt
 
 ## Changelog
 
+### 2.7.0 - 16 December 2026
+
+A new Tyres tile puts the tyre watch on the dashboard: the car from above with the worst tyre's pressure, or all four, so a soft tyre shows without opening the Tyres page. A tyre turns orange at 7 % below the pressure you set and red at 15 %, well before the car's own warning; the Tyres page uses the same limits. On the newer Android Auto, the car dashboard now fits above its dock instead of under it.
+
 ### 2.6.1 - 10 December 2026
 
 With the phone on its side, the dashboard now fills the whole screen: the status bar, the navigation bar and the app's own bars step aside, so the tiles get the room. Swipe in from an edge to see the system bars for a moment, long-press a tile to edit, or swipe sideways to another page, where the bars come back.
