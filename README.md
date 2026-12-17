@@ -10,6 +10,10 @@ Honda e Dashboard is an independent app, not affiliated with Honda Motor Co., Lt
 
 ## Changelog
 
+### 2.8.0 - 17 December 2026
+
+Tap a drive in the Drive log to open its own page: the route on a map, coloured by what each stretch used, with the start and end left off so your home stays private; the drive's figures; where its energy went, split into driving, cabin climate, 12 V and pack heating; and speed, power, height and SoC along the way. Tap the map to see it full screen. A new Map style setting in Settings › Theme picks the look of every map, the parked car on My Honda+ included.
+
 ### 2.7.0 - 16 December 2026
 
 A new Tyres tile puts the tyre watch on the dashboard: the car from above with the worst tyre's pressure, or all four, so a soft tyre shows without opening the Tyres page. A tyre turns orange at 7 % below the pressure you set and red at 15 %, well before the car's own warning; the Tyres page uses the same limits. On the newer Android Auto, the car dashboard now fits above its dock instead of under it.
