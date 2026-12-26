@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · Honda e Dashboard</title>
+<meta name="description" content="Privacy policy for the Honda e Dashboard Android app.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="img/app-icon-512x512.png">
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://morvy.github.io/hondae/privacy.html">
+<link rel="apple-touch-icon" href="img/app-icon-512x512.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Honda e Dashboard">
+<meta property="og:title" content="Privacy Policy · Honda e Dashboard">
+<meta property="og:description" content="Privacy policy for the Honda e Dashboard Android app.">
+<meta property="og:url" content="https://morvy.github.io/hondae/privacy.html">
+<meta property="og:image" content="https://morvy.github.io/hondae/img/hero-2048x1000.png">
+<meta property="og:image:width" content="2048">
+<meta property="og:image:height" content="1000">
+<meta property="og:image:alt" content="Honda e Dashboard: live power, battery and charging from your OBD adapter">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><img src="img/app-icon-512x512.png" alt="">Honda e Dashboard</a>
+    <nav><a href="guide.html">Guide</a><a href="changelog.html">Changelog</a><a href="https://morvy.github.io/gpx-log-player/" rel="noopener">GPX Player</a><a href="privacy.html">Privacy</a></nav>
+  </header>
+
+  <main class="doc">
+    <h1>Privacy Policy</h1>
+    <p class="meta">Honda e Dashboard (Android, package <code>dev.moped.hondae.dash</code>) · Effective 26 December 2026</p>
+
+    <div class="summary">
+      <ul>
+        <li>No account, no ads, no analytics, no crash reporting, no tracking.</li>
+        <li>The developer does not collect, receive or store any of your data. There is no developer server.</li>
+        <li>Everything the app reads and records stays on your phone, in storage you control, unless you switch on upload to your own Google Drive.</li>
+        <li>The only data that leaves the phone is optional ABRP telemetry, sent only if you switch it on with your own ABRP token, optional log upload to your own Google Drive, the optional My Honda page and Digital Key, which use Honda's own servers and the key service behind Honda's Digital Key with your My Honda+ account, requests for the map pictures behind a drive's route or the parked car, places you open in a maps app, or files you choose to share yourself.</li>
+      </ul>
+    </div>
+
+    <h2>Who we are</h2>
+    <p>Honda e Dashboard is an independent app made by a single developer. It is not affiliated with, endorsed by or connected to Honda Motor Co., Ltd. Questions about this policy: <a href="mailto:moped@jepan.sk">moped@jepan.sk</a>.</p>
+
+    <h2>What the app reads and why</h2>
+    <table>
+      <thead><tr><th>Data</th><th>Why</th><th>Where it goes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Vehicle data</strong> from your OBD-II adapter: battery state of charge and health, cell voltages, power, voltage, current, auxiliary and heating power, temperatures, speed, odometer, charging state, and, on the vehicle identity page, the VIN and part and software numbers.</td>
+          <td>To show the dashboard, battery, charging and drive screens, widgets and the Android Auto display, and to record charging sessions and drives.</td>
+          <td>Shown on the phone and car screen. Saved in your log files on the phone, and copied to your own Google Drive only if you enable it. Sent to ABRP only if you enable it (see below). The last charge level and odometer are kept in the app's settings to report charge lost while parked.</td>
+        </tr>
+        <tr>
+          <td><strong>Precise location</strong>, including in the background while the app's connection to the car is running.</td>
+          <td>To record the route of each drive in its GPX log, to work out speed and road gradient for the app's on-device driving-load and tyre estimates, and to send your position to ABRP if you enable it. Background access is needed because the app keeps logging when the screen is off or another app, such as navigation, is in front.</td>
+          <td>Saved in your drive logs on the phone, and copied to your own Google Drive only if you enable it. Sent to ABRP only if you enable it. The derived driving-load figures are kept in the app's settings. Location is only requested while the app's car connection service is running, never otherwise.</td>
+        </tr>
+        <tr>
+          <td><strong>Nearby Bluetooth devices</strong></td>
+          <td>To find and connect to your OBD-II adapter, to start automatically when the phone joins the car's Bluetooth, and, if you switch it on, to lock and unlock the car nearby.</td>
+          <td>The address and name of the adapter you chose, and of the car if you link it, are stored in the app's settings on the phone.</td>
+        </tr>
+        <tr>
+          <td><strong>NFC and the phone's screen lock or fingerprint</strong></td>
+          <td>Only for Digital Key: to answer the car's reader and to check that it is you.</td>
+          <td>Not stored. The app only learns whether the check passed.</td>
+        </tr>
+        <tr>
+          <td><strong>Notifications</strong></td>
+          <td>To show the ongoing notification Android requires while the app is connected to the car, and to ask whether to continue a charging session after a dropout.</td>
+          <td>Not stored.</td>
+        </tr>
+        <tr>
+          <td><strong>Your settings</strong>: units, dashboard layouts, adapter choice, ABRP token and key, and similar.</td>
+          <td>To remember how you set the app up.</td>
+          <td>Stored in the app's private storage on the phone.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Where your data is stored</h2>
+    <p>While a drive or charge is being recorded, its file is kept in the app's private storage. When it is finished, it is moved to a folder you choose in <em>Settings → File storage</em>. Drives are GPX files; charging sessions are CSV files. You can open, move or delete these files at any time, inside the app or with any file manager.</p>
+    <p>Settings backups are only created when you export them yourself, to a file and location you pick.</p>
+    <p>If Android's own backup is turned on for your Google account, Android may include the app's settings and private files in that backup, as it does for most apps: also drives and charges, if you chose no folder for them, and the Digital Key's files. The My Honda sign-in, e-mail address and last car status are left out. That backup is handled by Google under your account's settings, not by the developer, and you can turn it off in Android's settings.</p>
+
+    <h2>A Better Route Planner (ABRP) telemetry — optional, off by default</h2>
+    <p>If you turn on ABRP telemetry and enter your own ABRP token, the app sends live data to ABRP's service (<code>api.iternio.com</code>) over an encrypted HTTPS connection, about every 5 seconds while connected to the car. This lets ABRP plan routes from the real state of your battery.</p>
+    <p>What is sent: state of charge and health, power, speed, location (latitude, longitude, heading, elevation), charging or driving state, pack voltage and current, battery and outside temperature, odometer, battery capacity, and a timestamp. Your ABRP token identifies your ABRP vehicle.</p>
+    <p>Once received, this data is governed by ABRP's own privacy policy, available on <a href="https://abetterrouteplanner.com" rel="noopener">abetterrouteplanner.com</a>. Switch the feature off in the app's settings to stop sending immediately.</p>
+
+    <h2>Google Drive upload — optional, off by default</h2>
+    <p>If you turn on <em>Upload logs to Google Drive</em> in <em>Settings → File storage</em> and allow it with your Google account, the app copies every log in your chosen folder, including drive routes with your location, to a folder called "Honda e logs" in your own Google Drive, over an encrypted HTTPS connection to Google's Drive service (<code>googleapis.com</code>).</p>
+    <p>The app asks only for access to the files it creates itself, so it cannot see anything else in your Drive. The upload goes directly from your phone to your Google account; the developer never receives it or has any access to your Drive. The files are governed by your Google account's terms and <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a>. Switch the feature off to stop uploading, and revoke access at any time in your Google account's security settings.</p>
+
+    <h2>My Honda page — optional, off by default</h2>
+    <p>If you switch on the <em>My Honda</em> page in <em>Settings → Pages</em> and sign in with your My Honda+ account, the app talks directly to Honda's Connect Europe servers (<code>mobile-api.connected.honda-eu.com</code>) over an encrypted HTTPS connection, the same servers the My Honda+ app uses. Your e-mail and password are sent to Honda, encrypted, to sign in; the password is never stored. The app then keeps the sign-in tokens and a device key Honda knows this phone by, encrypted with a key held in the Android Keystore, and your e-mail address and the last car status it read, including where the car is parked. All of it stays in the app's private storage, excluded from backups. Each month of trips you open on its Trips tab is kept too, once the month is over, so it can still be seen after Honda stops showing it: as a file in the log folder you chose, beside your drive logs, where it stays after the app is removed (or in the app's private storage if no folder is chosen). It holds each trip's times, distance, speeds and consumption, not where it went.</p>
+    <p>What the app reads from Honda: your car's list and plan, its last reported status (charge, range, charging, locks, doors, windows, lights, cabin temperature, warning lamps, odometer and its parked location), Honda's trip history and the schedules. It reads them when you open or pull down the page, and in the background only if you turn on the paid features' automatic refresh or charge watching. With paid features on, it sends a remote command (lock, unlock, climate, charging, horn and lights, charge limits, schedules, a request for fresh data) only when you press and hold its button or save a change. The one exception is <em>Wake the car every</em>, off by default: if you set it, the app asks the car for fresh data by itself at that interval.</p>
+    <p>Apart from the maps described below, this data goes between your phone and Honda only; the developer never receives it. It is governed by Honda's own My Honda+ terms and privacy policy. Switching the page off signs the app out and deletes the sign-in, your e-mail address, the last car status and any trip months in its private storage. Trip months in your log folder stay, and you delete them like any other log file. Clearing the app's storage in Android's settings removes everything else it kept on the phone.</p>
+
+    <h2>Bluetooth controls and Digital Key — optional, off by default</h2>
+    <p>With the My Honda page's paid features on, you can let the app lock and unlock the car over Bluetooth when you are near it, and use the phone as a Digital Key (a tap on the car, and the Start PIN the car shows). To set this up, the app registers this phone with Honda and with the key service Honda's Digital Key runs on, over encrypted connections, using your My Honda+ account and the car's VIN, and receives a key for your car. The key is kept in the app's private storage. After that, commands and the Start PIN go straight from the phone to the car; the PIN is not stored. The phone's own screen lock or fingerprint check may be asked for; the app never sees it.</p>
+    <p>The developer never receives the key, the PIN or any of this data. Switching the feature off keeps the key on the phone for next time. Signing out of My Honda while it is on closes it; clearing the app's storage in Android's settings removes it in any case. The app does not cancel the key at Honda.</p>
+
+    <h2>Maps</h2>
+    <p>The map behind a drive's route, and the card that shows where the car is parked, load their pictures from OpenFreeMap (<code>tiles.openfreemap.org</code>). The map tiles asked for tell OpenFreeMap roughly where that drive went or where the car is; the app sends it nothing else, and it has no account or cookies. Like any website, it also sees your phone's internet address. The maps are loaded only while the drive's page or that card is on screen. See <a href="https://openfreemap.org/privacy/" rel="noopener">OpenFreeMap's privacy policy</a>.</p>
+    <p><em>Show on map</em> on a Honda trip opens Google Maps with where the trip started and ended, <em>Share</em> sends that same link where you choose, and <em>Open in maps</em> passes the parked car's position to your maps app. All only when you tap them.</p>
+
+    <h2>Sharing</h2>
+    <p>The app does not share, sell or transfer your data to anyone. Apart from the optional features above, a log file only leaves your phone when you tap <em>Share</em> and pick where it goes using Android's share sheet; what happens then depends on the app you choose.</p>
+
+    <h2>Android Auto</h2>
+    <p>When your phone is connected to Android Auto, the app shows its values on the car's screen. This display goes from your phone to your car only.</p>
+
+    <h2>Retention and deletion</h2>
+    <p>Data stays on your phone until you delete it, or until the optional <em>Delete old logs from the phone</em> switch removes logs over 30 days old from your folder. The app never deletes anything from Google Drive; delete those files in Drive. Delete individual drives or charges in the app, delete the files from your chosen folder, or clear the app's storage. Uninstalling the app removes its private storage and settings; files in the folder you chose stay there until you delete them. Since the developer holds no data about you, there is nothing to request or delete on our side.</p>
+
+    <h2>Security</h2>
+    <p>Data in the app's private storage is protected by Android's app sandbox. The ABRP connection uses HTTPS. The app only reads from the car over the adapter; it never writes to it or changes any of its settings that way. The only changes it can make come from the optional My Honda page, through Honda's servers or over Bluetooth to the car, when you ask for them.</p>
+
+    <h2>Children</h2>
+    <p>The app is meant for drivers of a Honda e and is not directed at children. It does not knowingly collect any data from anyone, children included.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If the app's handling of data changes, this page will be updated and the effective date above changed before the new version of the app is released.</p>
+
+    <h2>Contact</h2>
+    <p><a href="mailto:moped@jepan.sk">moped@jepan.sk</a></p>
+  </main>
+
+  <footer>
+    <p>Honda e Dashboard is an independent app, not affiliated with Honda Motor Co., Ltd.</p>
+    <p><a href="./">Home</a></p>
+  </footer>
+</div>
+</body>
+</html>

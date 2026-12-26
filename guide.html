@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide · Honda e Dashboard</title>
+<meta name="description" content="Every page of the Honda e Dashboard and how to read it: dashboard tiles and widgets, battery health, charging, TPMS, drive log, My Honda and settings.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="img/app-icon-512x512.png">
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://morvy.github.io/hondae/guide.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Honda e Dashboard">
+<meta property="og:title" content="Guide · Honda e Dashboard">
+<meta property="og:description" content="Every widget and reading, and how to read it.">
+<meta property="og:url" content="https://morvy.github.io/hondae/guide.html">
+</head>
+<body>
+<div class="wrap wide-wrap">
+  <header class="top">
+    <a class="brand" href="./"><img src="img/app-icon-512x512.png" alt="">Honda e Dashboard</a>
+    <nav><a href="guide.html">Guide</a><a href="changelog.html">Changelog</a><a href="https://morvy.github.io/gpx-log-player/" rel="noopener">GPX Player</a><a href="privacy.html">Privacy</a></nav>
+  </header>
+
+  <nav class="tabs" aria-label="App pages"><a href="#page-dashboard">Dashboard</a><a href="#page-designer">Tile designer</a><a href="#page-battery">Battery health</a><a href="#page-charging">Charging</a><a href="#page-tyres">TPMS</a><a href="#page-drive-log">Drive log</a><a href="#page-myhonda">My Honda</a><a href="#page-settings">Settings</a></nav>
+
+
+  <section class="panel" id="screen-dashboard" data-page="page-dashboard" aria-label="Dashboard">
+  <div class="guide">
+    <aside class="toc">
+      <details open>
+        <summary>Contents</summary>
+        <ul>
+          <li class="toc-group"><a href="#basics">Basics</a><ul><li><a href="#tiles">Reading a tile</a></li><li><a href="#sideways">Phone on its side, and the car's screen</a></li><li><a href="#refresh">How often it updates</a></li><li><a href="#battery-numbers">The battery's numbers</a></li><li><a href="#dash-vs-app">Dash and app side by side</a></li></ul></li>
+          <li class="toc-group"><a href="#widgets">Widgets</a><ul><li><a href="#widgets-load-analysis">Load analysis</a></li><li><a href="#widgets-car">Car</a></li><li><a href="#widgets-drive-graph">Drive graph</a></li><li><a href="#widgets-drive-energy">Drive energy</a></li><li><a href="#widgets-power-bar">Power bar</a></li><li><a href="#widgets-power-bar-show-aux">Power bar · Show aux</a></li><li><a href="#widgets-power-bar-hill-split">Power bar · Hill split</a></li><li><a href="#widgets-next-speed-range">Next speed · range</a></li><li><a href="#widgets-next-speed-consumption">Next speed · consumption</a></li><li><a href="#widgets-next-speed-percent">Next speed · percent</a></li><li><a href="#widgets-group">Group</a></li><li><a href="#widgets-tyres">Tyres</a></li><li><a href="#widgets-kw-readout">kW readout</a></li><li><a href="#widgets-value">Value</a></li></ul></li><li class="toc-group"><a href="#battery">Battery</a><ul><li><a href="#battery-charge">CHARGE</a></li><li><a href="#battery-energy">ENERGY LEFT</a></li><li><a href="#battery-reserve">RESERVE</a></li><li><a href="#battery-pack-soc">BMS SOC</a></li><li><a href="#battery-cell-soc">WEAK CELL</a></li><li><a href="#battery-soc-spread">SOC SPREAD</a></li><li><a href="#battery-cell-high">CELL HIGH</a></li><li><a href="#battery-cell-low">CELL LOW</a></li><li><a href="#battery-cell-spread">CELL SPREAD</a></li><li><a href="#battery-pack-volts">PACK VOLTS</a></li><li><a href="#battery-current">CURRENT</a></li><li><a href="#battery-pack-temp">PACK TEMP</a></li><li><a href="#battery-power-avail">DRAW LIMIT</a></li><li><a href="#battery-regen-avail">REGEN LIMIT</a></li></ul></li><li class="toc-group"><a href="#driving">Driving</a><ul><li><a href="#driving-power">POWER</a></li><li><a href="#driving-speed">SPEED</a></li><li><a href="#driving-holding">HOLDING</a></li><li><a href="#driving-hill">HILL</a></li><li><a href="#driving-altitude">ALTITUDE</a></li><li><a href="#driving-grade">GRADE</a></li><li><a href="#driving-odometer">ODOMETER</a></li><li><a href="#driving-torque">TORQUE</a></li><li><a href="#driving-accelerator">ACCELERATOR</a></li><li><a href="#driving-regen">REGEN</a></li><li><a href="#driving-regen-pct">REGEN %</a></li><li><a href="#driving-regen-brakes">REGEN / BRAKES</a></li><li><a href="#driving-motor-energy">MOTOR ENERGY</a></li><li><a href="#driving-regen-energy">REGEN ENERGY</a></li><li><a href="#driving-regen-brakes-wide">REGEN / BRAKES · wide</a></li></ul></li><li class="toc-group"><a href="#range-and-consumption">Range and consumption</a><ul><li><a href="#range-and-consumption-range-now">RANGE NOW</a></li><li><a href="#range-and-consumption-range-avg">RANGE AVG</a></li><li><a href="#range-and-consumption-range-chg">RANGE CHG</a></li><li><a href="#range-and-consumption-range-car">RANGE CAR</a></li><li><a href="#range-and-consumption-range">RANGE</a></li><li><a href="#range-and-consumption-using">USING</a></li><li><a href="#range-and-consumption-using-avg">USING AVG</a></li><li><a href="#range-and-consumption-using-chg">USING CHG</a></li><li><a href="#range-and-consumption-best-min">BEST MINUTE</a></li><li><a href="#range-and-consumption-worst-min">WORST MINUTE</a></li><li><a href="#range-and-consumption-using-car">USING CAR</a></li><li><a href="#range-and-consumption-using-inst">USING INST</a></li><li><a href="#range-and-consumption-using-both">USING · Both</a></li></ul></li><li class="toc-group"><a href="#heating-and-12-v">Heating and 12 V</a><ul><li><a href="#heating-and-12-v-aux-power">AUX LOAD</a></li><li><a href="#heating-and-12-v-climate">CLIMATE</a></li><li><a href="#heating-and-12-v-12v-load">12V LOAD</a></li><li><a href="#heating-and-12-v-batt-heat">PACK HEAT</a></li><li><a href="#heating-and-12-v-heating-cost">HEATING COST</a></li><li><a href="#heating-and-12-v-12v">12V BATT</a></li><li><a href="#heating-and-12-v-outside">OUTSIDE</a></li><li><a href="#heating-and-12-v-charger">CHARGER TEMP</a></li><li><a href="#heating-and-12-v-cabin">CABIN</a></li><li><a href="#heating-and-12-v-12v-soc">12V SOC</a></li><li><a href="#heating-and-12-v-12v-current">12V CURRENT</a></li><li><a href="#heating-and-12-v-12v-temp">12V TEMP</a></li><li><a href="#heating-and-12-v-power-use">POWER USE</a></li><li><a href="#heating-and-12-v-aux-energy">AUX ENERGY</a></li><li><a href="#heating-and-12-v-12v-soc-wide">12V SOC · wide</a></li><li><a href="#heating-and-12-v-power-use-wide">POWER USE · wide</a></li></ul></li><li class="toc-group"><a href="#drivetrain-and-cooling">Drivetrain and cooling</a><ul><li><a href="#drivetrain-and-cooling-drivetrain">DRIVETRAIN</a></li><li><a href="#drivetrain-and-cooling-magnet">MAGNET</a></li><li><a href="#drivetrain-and-cooling-gear-oil">GEAR OIL</a></li><li><a href="#drivetrain-and-cooling-reactor">REACTOR</a></li><li><a href="#drivetrain-and-cooling-drive-coolant">DRIVE COOLANT</a></li><li><a href="#drivetrain-and-cooling-coolant">COOLANT</a></li><li><a href="#drivetrain-and-cooling-radiator-fan">RADIATOR FAN</a></li><li><a href="#drivetrain-and-cooling-pack-pump">PACK PUMP</a></li><li><a href="#drivetrain-and-cooling-temperatures">TEMPERATURES</a></li><li><a href="#drivetrain-and-cooling-drivetrain-wide">DRIVETRAIN · wide</a></li><li><a href="#drivetrain-and-cooling-coolant-wide">COOLANT · wide</a></li><li><a href="#drivetrain-and-cooling-temperatures-wide">TEMPERATURES · wide</a></li></ul></li><li class="toc-group"><a href="#charging">Charging</a><ul><li><a href="#charging-mains">MAINS</a></li><li><a href="#charging-evse-limit">STATION LIMIT</a></li><li><a href="#charging-dc-limit">DC LIMIT</a></li><li><a href="#charging-time-to-full">TIME TO FULL</a></li></ul></li>
+        </ul>
+      </details>
+    </aside>
+    <script>if (matchMedia('(max-width: 860px)').matches) document.querySelector('.toc details').open = false;</script>
+
+    <main>
+      <h1 id="basics">Dashboard guide</h1>
+      <p class="meta">Pictures from a real drive replayed through the app: an autumn day, 8 °C, heater on.
+      Each widget at the size it gets when added; tap one for full size.</p>
+
+      <h2 id="tiles">Reading a tile</h2>
+      <article class="item s2"><a class="shot" href="img/guide/value-charge.png"><img src="img/guide/value-charge.png" alt="CHARGE tile"></a>
+        <div><p>Name, the value now, its unit, and a small line: <strong>lowest / average / highest</strong> since the app
+        was opened (turn it off in <strong>Settings › Look › Theme and colours › Min / avg / max line</strong>). <strong>--</strong> is no reading yet: not answered, the trip is too short, or it needs the car to move.
+        A grey tile in the editor is one your adapter cannot deliver.</p></div></article>
+      <div class="items full" id="sideways"><article class="item s6"><a class="shot" href="img/guide/screen-dashboard-landscape.png"><img src="img/guide/screen-dashboard-landscape.png" alt="The dashboard with the phone on its side, filling the whole screen" loading="lazy"></a>
+        <div><h3>Phone on its side, and the car's screen</h3><p>Turned sideways, the dashboard fills the whole screen: the phone's bars and
+        the app's own step aside. Swipe in from an edge to see the phone's bars for a moment, long-press a tile to edit, or swipe to another
+        page. On Android Auto the car's screen draws the same sideways layout, with the same number of rows, and scrolls when the
+        tiles do not all fit. Picture: invented data.</p></div></article></div>
+
+
+      <aside class="callout" id="refresh">
+        <h4>How often each reading updates</h4>
+        <table class="rates">
+          <tr><th>About every 0.2 s</th><td>The battery's main reply (ECU 01): POWER, CURRENT, PACK VOLTS, SPEED, WEAK CELL, BMS SOC, CELL HIGH / LOW / SPREAD, PACK TEMP, 12V BATT, DRAW / REGEN LIMIT, TORQUE, CABIN.</td></tr>
+          <tr><th>About every 6 s</th><td>ECU 15's state reply: CHARGE, AUX LOAD, CLIMATE, 12V LOAD, PACK HEAT, SOC SPREAD.</td></tr>
+          <tr><th>About every 20 s</th><td>The slow round: CHARGER TEMP, MAINS, STATION LIMIT (ECU 15), ODOMETER, OUTSIDE, RANGE CAR (ECU 60).</td></tr>
+          <tr><th>About every 1 s</th><td>The phone's GPS: ALTITUDE, and the distance behind BEST / WORST MINUTE and Load analysis.</td></tr>
+        </table>
+        <p>The editor shows the same thing when you pick a reading: "every cycle" or "1 in N". Adding tiles costs almost nothing:
+        the app asks the car for everything it knows how to read, except a few readings (the accelerator, the brake lamps, the
+        car's own consumption, the drivetrain rows) that it asks for only while a tile or the drive log uses them. With
+        <strong>Settings › Look › Prioritize screen data</strong> on, it asks only for what the open screen shows.</p>
+        <h4>What that means side by side</h4>
+        <ul>
+          <li><strong>Calculated readings move at their slowest input.</strong> ENERGY LEFT follows CHARGE, so it steps every few
+          seconds while POWER moves continuously. RANGE and USING blend fast power with distance, so they drift rather than jump.</li>
+          <li><strong>Fast and slow tiles disagree for a moment.</strong> Switch the heater on and POWER rises at once, while
+          CLIMATE and AUX LOAD catch up within about 6 seconds. That lag is the car's reply rate, not a fault.</li>
+          <li><strong>The 20 s readings barely matter on a drive:</strong> health, the odometer and the outside temperature
+          change slowly anyway.</li>
+          <li><strong>Graphs glide</strong> at the pace their reading arrives, so a slow reading draws a slow, smooth line instead of steps.</li>
+          <li><strong>The Battery health and TPMS pages take the link while they are open,</strong> to sample cells or wheels as
+          fast as possible. Dashboard tiles that are not on the same reply pause until you leave the page, unless the drive log
+          is on. With <strong>Prioritize screen data</strong> on, every screen reads only what it shows, and an (i) in the top bar
+          says when other readings are held back.</li>
+        </ul>
+      </aside>
+      <h2 id="battery-numbers">The battery's numbers</h2>
+      <p>Six tiles sound alike and answer different questions. The bar is the whole pack, in proportion to its kWh.</p>
+      <div class="battery">
+        <div class="pack" role="img" aria-label="The pack: reserve at the top, the dash's 0 to 100 percent window, reserve at the bottom">
+      <div class="pack-top">top reserve, about 1.3 kWh</div>
+      <div class="pack-window"><span class="pack-used">used since full, 13.8 kWh</span><span class="pack-left">ENERGY LEFT: to drive on, 11.5 kWh</span></div>
+      <div class="pack-bottom">bottom reserve, about 4.9 kWh</div>
+    </div>
+        <table class="glossary">
+      <thead><tr><th>Tile</th><th>In this drive</th><th>What it is</th><th>Use it for</th></tr></thead>
+      <tbody>
+        <tr><td>CHARGE</td><td data-v="charge">52.2 %</td><td>The car's own percentage, the one on the dash. 0 to 100 % of the
+          window, not of the pack.</td><td>Same number as the car, so plans and chargers agree.</td></tr>
+        <tr><td>ENERGY LEFT</td><td data-v="energy">11.5 kWh</td><td>kWh left in the window: what you can still drive on before the dash
+          reads 0 %.</td><td>Planning. A charger bills kWh and a route costs kWh. A percent near empty holds less than one
+          near full, so this is better than CHARGE × something.</td></tr>
+        <tr><td>RESERVE</td><td data-v="reserve">6.2 kWh</td><td>What the battery keeps back from you: what the pack holds now
+          (35.5 kWh new, times its health) minus the dash's window. About a fifth of the pack.</td><td>Knowing what is under 0 %. It is not yours to drive on, and it shrinks
+          as the pack wears.</td></tr>
+        <tr><td>BMS SOC</td><td data-v="pack_soc">53.5 %</td><td>The battery's own scale, reserve included. The dash's 100 % is
+          about 96 on it and the dash's 0 % about 10. These are points on that scale, not a share of the kWh.</td><td>Seeing the
+          reserve move. It runs a little above CHARGE in the middle.</td></tr>
+        <tr><td>WEAK CELL</td><td data-v="cell_soc">50 %</td><td>The weakest cell, on the dash's scale, in whole percent. It
+          dips under load and recovers at rest.</td><td>Near empty: the car re-bases CHARGE onto this cell, so when CHARGE
+          sits well above it the dash will drop to meet it. CHARGE then turns amber and says what it may fall to.</td></tr>
+        <tr><td>SOC SPREAD</td><td data-v="cell_delta">0.7</td><td>The gap between the fullest and the emptiest cell, in
+          points of the pack's scale.</td><td>Balance. Small is healthy; a spread that keeps growing over weeks is worth
+          a look on the Battery health page (Cells › Balancing).</td></tr>
+      </tbody>
+    </table>
+      </div>
+      <p class="note">CHARGE is what the car shows, ENERGY LEFT what it is worth, RESERVE the part you never get; how big the
+      battery still is, its health, is on the <a href="#battery-page">Battery health</a> page. At 52.2 % ENERGY LEFT read 11.5 kWh, not half of the 25.3 kWh window: the lower half
+      holds less.</p>
+      <aside class="callout" id="dash-vs-app">
+        <h4>The dash and the app side by side</h4>
+        <ul>
+          <li><strong>Dash 52 %, CHARGE 52.2 %.</strong> The same figure: the app reads the car's own number with two
+          decimals; the dash rounds it and updates on its own schedule. CHARGE refreshes about every 6 s, so a point apart
+          for a few seconds is normal.</li>
+          <li><strong>Dash 15 %, WEAK CELL 8 %.</strong> Near empty the car re-bases its figure onto the weakest cell, so
+          the dash can drop several points at once. CHARGE turns amber and says what it may fall to before that happens.</li>
+          <li><strong>Dash range 86 km, RANGE AVG 53 km.</strong> The car's estimate (RANGE CAR) changes slowly and leans on
+          its own history; the app divides the charge left by how this drive has actually gone. On a cold, short trip with
+          the heater on the app reads lower; on a long steady drive the two come together.</li>
+          <li><strong>The charger billed more kWh than ENERGY LEFT went up.</strong> On AC about 7 % is lost in the on-board
+          charger, and the battery gives back about 5 % less than it took in, so a 0 to 100 % charge here (about 25 kWh to
+          drive on) meters roughly 28 to 29 kWh at the wall.</li>
+          <li><strong>The speedometer reads a little above SPEED.</strong> Car speedometers may read high but never low, so
+          the dash is usually a few percent over the wheel speed the app shows.</li>
+        </ul>
+      </aside>
+
+
+      <h2 id="widgets">Widgets</h2>
+<div class="items full"><article class="item s6" id="widgets-load-analysis"><a class="shot" href="img/guide/load.png"><img src="img/guide/load.png" alt="Load analysis" loading="lazy"></a><div><h3>Load analysis <span class="src calc">Calculated</span></h3><p>One bar per minute, height is that minute&#x27;s kWh/100km. Blue up spent energy, green down gave back more than it took, a grey stub is a minute standing still. Compare bars with each other; set 5 to 60 minutes in the editor.</p><div class="uses"><a class="chip" href="#driving-power">POWER</a><span class="chip">Phone GPS distance</span></div></div></article><article class="item s6" id="widgets-car"><a class="shot" href="img/guide/car.png"><img src="img/guide/car.png" alt="Car" loading="lazy"></a><div><h3>Car <span class="src calc">Connection state</span></h3><p>Your car in your paint. Lit daytime rings: the car is answering. Dark: it is not. At night the dipped beam comes on too.</p></div></article><article class="item s6" id="widgets-drive-graph"><a class="shot" href="img/guide/drive-graph.png"><img src="img/guide/drive-graph.png" alt="Drive graph" loading="lazy"></a><div><h3>Drive graph <span class="src calc">Calculated</span></h3><p>The whole drive fitted to the width: power blue above zero and green below, speed yellow, altitude the magenta area, each on its own scale. Under it: duration, peak draw and regen, top speed, altitude range.</p><div class="uses"><a class="chip" href="#driving-power">POWER</a><a class="chip" href="#driving-speed">SPEED</a><a class="chip" href="#driving-altitude">ALTITUDE</a></div></div></article><article class="item s6" id="widgets-drive-energy"><a class="shot" href="img/guide/drive-energy.png"><img src="img/guide/drive-energy.png" alt="Drive energy" loading="lazy"></a><div><h3>Drive energy <span class="src calc">Calculated</span></h3><p>This trip&#x27;s kWh: blue moved the car, pink heated and powered the 12 V side, green is what regen got back. Drive plus aux minus regen left the battery. The designer can hide the names, numbers or unit, put the names beside the numbers, turn the strip off or let it fill the tile, and give each share its own colour. It also fits one row.</p><div class="uses"><a class="chip" href="#driving-power">POWER</a><a class="chip" href="#heating-and-12-v-aux-power">AUX LOAD</a></div></div></article><article class="item s6" id="widgets-group"><a class="shot" href="img/guide/group.png"><img src="img/guide/group.png" alt="Group tile: several readings in one card, as a grid" loading="lazy"></a><div><h3>Group</h3><p>Several readings in one card, as a <strong>grid</strong>, a <strong>row</strong> (up to six) or a <strong>table</strong> of names and values. Each reading can be a number or a small line, bars or bar. Tap a reading in the designer to set it on its own; the group has its own colours too.</p></div></article><article class="item s6"><a class="shot" href="img/guide/group-table.png"><img src="img/guide/group-table.png" alt="Group tile as a table of names and values" loading="lazy"></a><div><h3>Group · table</h3><p>The same readings as a list, name on the left, value on the right.</p></div></article><article class="item s6" id="widgets-tyres"><a class="shot" href="img/guide/tyres.png"><img src="img/guide/tyres.png" alt="Tyres tile: the pressure of each of the four tyres" loading="lazy"></a><div><h3>Tyres <span class="src calc">Calculated</span></h3><p>What the <a href="#page-tyres">TPMS</a> page has worked out for each of the four tyres: pressure in bar or psi, the change in percent, or the wheel's speed. Orange at 7 % below the pressure you set, red at 15 %. Dashes until the tyres are learned: enter your pressures on the TPMS page first.</p><div class="uses"><a class="chip" href="#page-tyres">TPMS</a></div></div></article></div>
+<div class="items"><article class="item s2" id="widgets-tyres-half"><a class="shot" href="img/guide/tyres-half.png"><img src="img/guide/tyres-half.png" alt="Tyres tile at its smallest" loading="lazy"></a><div><h3>Tyres · half a tile <span class="src calc">Calculated</span></h3><p>The size it gets when added: the car from above and <strong>OK</strong>, or the worst tyre and its pressure.</p></div></article><article class="item s2" id="widgets-one-row"><a class="shot" href="img/guide/value-one-row.png"><img src="img/guide/value-one-row.png" alt="A value tile one row high" loading="lazy"></a><div><h3>One row high</h3><p>Almost any value tile can be one row high: label on the left, number on the right. It can also be a graph alone, or a bar beside the number.</p></div></article></div>
+<div class="items"><article class="item s4" id="widgets-power-bar"><a class="shot" href="img/guide/power-bar.png"><img src="img/guide/power-bar.png" alt="Power bar" loading="lazy"></a><div><h3>Power bar <span class="src calc">Calculated</span></h3><p>Power in or out of the battery, both ways from zero. The dim fill is what holding your speed takes, the bright part beyond it is accelerating. All dim and long: a hill or a headwind. The number includes heater and 12 V. Colour <strong>Stages</strong> paints it by what you are doing instead: teal braking, green regen, then by the accelerator acid green eco, blue drive, violet power, red hard. It can sit above or below the number, stand upright left or right of it, or fill the tile.</p><div class="uses"><a class="chip" href="#driving-power">POWER</a><a class="chip" href="#driving-holding">HOLDING</a></div></div></article><article class="item s4" id="widgets-power-bar-show-aux"><a class="shot" href="img/guide/power-bar-aux.png"><img src="img/guide/power-bar-aux.png" alt="Power bar · Show aux" loading="lazy"></a><div><h3>Power bar · Show aux <span class="src calc">Calculated</span></h3><p>Heating, cooling, heated seats and the 12 V side drawn in pink on top, and printed beside the unit. Moves in steps: the car reports it about every 6 s.</p><div class="uses"><a class="chip" href="#driving-power">POWER</a><a class="chip" href="#heating-and-12-v-aux-power">AUX LOAD</a></div></div></article><article class="item s4" id="widgets-power-bar-hill-split"><a class="shot" href="img/guide/power-bar-hill.png"><img src="img/guide/power-bar-hill.png" alt="Power bar · Hill split" loading="lazy"></a><div><h3>Power bar · Hill split <span class="src calc">Calculated</span></h3><p>The fill split into base power and the hill&#x27;s share: purple uphill, magenta at full throttle, green where the hill gives energy back. The slope comes from the car, but the split still needs location allowed. Shown here on a level road.</p><div class="uses"><a class="chip" href="#driving-power">POWER</a><a class="chip" href="#driving-hill">HILL</a></div></div></article><article class="item s4" id="widgets-next-speed-range"><a class="shot" href="img/guide/speed-step-range.png"><img src="img/guide/speed-step-range.png" alt="Next speed · range" loading="lazy"></a><div><h3>Next speed · range <span class="src calc">Calculated</span></h3><p>What moving to the next posted speed is worth, in range. Set your own speed steps in the editor.</p><div class="uses"><a class="chip" href="#driving-power">POWER</a><a class="chip" href="#driving-speed">SPEED</a><a class="chip" href="#battery-energy">ENERGY LEFT</a></div></div></article><article class="item s4" id="widgets-next-speed-consumption"><a class="shot" href="img/guide/speed-step-consumption.png"><img src="img/guide/speed-step-consumption.png" alt="Next speed · consumption" loading="lazy"></a><div><h3>Next speed · consumption <span class="src calc">Calculated</span></h3><p>The same step as a change in kWh/100km.</p><div class="uses"><a class="chip" href="#driving-power">POWER</a><a class="chip" href="#driving-speed">SPEED</a></div></div></article><article class="item s4" id="widgets-next-speed-percent"><a class="shot" href="img/guide/speed-step-percent.png"><img src="img/guide/speed-step-percent.png" alt="Next speed · percent" loading="lazy"></a><div><h3>Next speed · percent <span class="src calc">Calculated</span></h3><p>The same step as a share of what you use now.</p><div class="uses"><a class="chip" href="#driving-power">POWER</a><a class="chip" href="#driving-speed">SPEED</a></div></div></article></div>
+<div class="items"><article class="item s2" id="widgets-kw-readout"><a class="shot" href="img/guide/kw.png"><img src="img/guide/kw.png" alt="kW readout" loading="lazy"></a><div><h3>kW readout <span class="src calc">Calculated</span></h3><p>The same power as one big number. Plus is draw, minus is regeneration. Coloured like the bar, or white: set it in the editor.</p><div class="uses"><a class="chip" href="#battery-pack-volts">PACK VOLTS</a><a class="chip" href="#battery-current">CURRENT</a></div></div></article><article class="item s2" id="widgets-value"><a class="shot" href="img/guide/value-energy.png"><img src="img/guide/value-energy.png" alt="Value" loading="lazy"></a><div><h3>Value</h3><p>One reading, whichever you point it at. All of them are listed below.</p></div></article></div>
+<h2 id="battery">Battery</h2>
+<div class="items">
+<article class="item s2" id="battery-charge"><a class="shot" href="img/guide/value-charge.png"><img src="img/guide/value-charge.png" alt="CHARGE" loading="lazy"></a><div><h3>CHARGE <span class="src ecu">ECU 15</span></h3><p>The dash&#x27;s percentage, 0 to 100 % of the usable window. Turns amber with &quot;may fall to&quot; when the car is about to drop it onto the weakest cell.</p></div></article>
+<article class="item s2" id="battery-energy"><a class="shot" href="img/guide/value-energy.png"><img src="img/guide/value-energy.png" alt="ENERGY LEFT" loading="lazy"></a><div><h3>ENERGY LEFT <span class="src calc">Calculated</span></h3><p>kWh left before the dash reads 0 %. A percent near empty holds less than one near full, so this is what to plan with.</p><div class="uses"><a class="chip" href="#battery-charge">CHARGE</a><a class="chip" href="#battery-page">Battery health</a></div></div></article>
+<article class="item s2" id="battery-reserve"><a class="shot" href="img/guide/value-reserve.png"><img src="img/guide/value-reserve.png" alt="RESERVE" loading="lazy"></a><div><h3>RESERVE <span class="src calc">Calculated</span></h3><p>What the battery keeps from you, above 100 % and below 0 % together. About a fifth of the pack; it shrinks as the pack wears.</p><div class="uses"><a class="chip" href="#battery-page">Battery health</a></div></div></article>
+<article class="item s2" id="battery-pack-soc"><a class="shot" href="img/guide/value-pack_soc.png"><img src="img/guide/value-pack_soc.png" alt="BMS SOC" loading="lazy"></a><div><h3>BMS SOC <span class="src ecu">ECU 15</span></h3><p>The battery&#x27;s own scale, reserve included. The dash&#x27;s 100 % is about 96 on it, its 0 % about 10: points on its scale, not a share of the kWh.</p></div></article>
+<article class="item s2" id="battery-cell-soc"><a class="shot" href="img/guide/value-cell_soc.png"><img src="img/guide/value-cell_soc.png" alt="WEAK CELL" loading="lazy"></a><div><h3>WEAK CELL <span class="src ecu">ECU 01</span></h3><p>The weakest cell on the dash&#x27;s scale, whole percent. Dips under load. Near empty the dash drops to meet it.</p></div></article>
+<article class="item s2" id="battery-soc-spread"><a class="shot" href="img/guide/value-cell_delta.png"><img src="img/guide/value-cell_delta.png" alt="SOC SPREAD" loading="lazy"></a><div><h3>SOC SPREAD <span class="src calc">Calculated</span></h3><p>Fullest minus emptiest cell, in points of the pack&#x27;s scale. Small is healthy; growing over weeks is worth a look.</p><div class="uses"><span class="chip">cell SoC max/min (ECU 15)</span></div></div></article>
+<article class="item s2" id="battery-cell-high"><a class="shot" href="img/guide/value-cell_high.png"><img src="img/guide/value-cell_high.png" alt="CELL HIGH" loading="lazy"></a><div><h3>CELL HIGH <span class="src ecu">ECU 01</span></h3><p>Voltage of the fullest cell.</p></div></article>
+<article class="item s2" id="battery-cell-low"><a class="shot" href="img/guide/value-cell_low.png"><img src="img/guide/value-cell_low.png" alt="CELL LOW" loading="lazy"></a><div><h3>CELL LOW <span class="src ecu">ECU 01</span></h3><p>Voltage of the emptiest cell.</p></div></article>
+<article class="item s2" id="battery-cell-spread"><a class="shot" href="img/guide/value-cell_spread.png"><img src="img/guide/value-cell_spread.png" alt="CELL SPREAD" loading="lazy"></a><div><h3>CELL SPREAD <span class="src calc">Calculated</span></h3><p>The measured gap between them, in mV. Widens towards full and under load.</p><div class="uses"><a class="chip" href="#battery-cell-high">CELL HIGH</a><a class="chip" href="#battery-cell-low">CELL LOW</a></div></div></article>
+<article class="item s2" id="battery-pack-volts"><a class="shot" href="img/guide/value-pack_voltage.png"><img src="img/guide/value-pack_voltage.png" alt="PACK VOLTS" loading="lazy"></a><div><h3>PACK VOLTS <span class="src ecu">ECU 01</span></h3><p>The 96 cells in series of each line; the two lines are in parallel. Sags under load, rises with charge.</p></div></article>
+<article class="item s2" id="battery-current"><a class="shot" href="img/guide/value-current.png"><img src="img/guide/value-current.png" alt="CURRENT" loading="lazy"></a><div><h3>CURRENT <span class="src ecu">ECU 01</span></h3><p>Battery current. Plus is draw, minus is regeneration.</p></div></article>
+<article class="item s2" id="battery-pack-temp"><a class="shot" href="img/guide/value-pack_temp.png"><img src="img/guide/value-pack_temp.png" alt="PACK TEMP" loading="lazy"></a><div><h3>PACK TEMP <span class="src ecu">ECU 01</span></h3><p>Battery temperature. Cold limits regen and fast charging.</p></div></article>
+<article class="item s2" id="battery-power-avail"><a class="shot" href="img/guide/value-power_available.png"><img src="img/guide/value-power_available.png" alt="DRAW LIMIT" loading="lazy"></a><div><h3>DRAW LIMIT <span class="src ecu">ECU 01</span></h3><p>The most the battery will give right now. Lower when cold or nearly empty.</p></div></article>
+<article class="item s2" id="battery-regen-avail"><a class="shot" href="img/guide/value-regen_available.png"><img src="img/guide/value-regen_available.png" alt="REGEN LIMIT" loading="lazy"></a><div><h3>REGEN LIMIT <span class="src ecu">ECU 01</span></h3><p>The most it will take back right now. Lower when cold or nearly full, which is when regen feels weak.</p></div></article>
+</div>
+<h2 id="driving">Driving</h2>
+<div class="items">
+<article class="item s2" id="driving-power"><a class="shot" href="img/guide/value-power.png"><img src="img/guide/value-power.png" alt="POWER" loading="lazy"></a><div><h3>POWER <span class="src calc">Calculated</span></h3><p>In or out of the battery, everything included. Plus is draw.</p><div class="uses"><a class="chip" href="#battery-pack-volts">PACK VOLTS</a><a class="chip" href="#battery-current">CURRENT</a></div></div></article>
+<article class="item s2" id="driving-speed"><a class="shot" href="img/guide/value-speed.png"><img src="img/guide/value-speed.png" alt="SPEED" loading="lazy"></a><div><h3>SPEED <span class="src ecu">ECU 01</span></h3><p>The car&#x27;s wheel speed; GPS when the car&#x27;s is missing.</p></div></article>
+<article class="item s2" id="driving-holding"><a class="shot" href="img/guide/value-hold.png"><img src="img/guide/value-hold.png" alt="HOLDING" loading="lazy"></a><div><h3>HOLDING <span class="src calc">Calculated</span></h3><p>Power needed to keep the current speed on this road. Needs location.</p><div class="uses"><a class="chip" href="#driving-power">POWER</a><a class="chip" href="#driving-speed">SPEED</a><span class="chip">Phone GPS</span></div></div></article>
+<article class="item s2" id="driving-hill"><a class="shot" href="img/guide/value-hill.png"><img src="img/guide/value-hill.png" alt="HILL" loading="lazy"></a><div><h3>HILL <span class="src calc">Calculated</span></h3><p>The hill&#x27;s share of the power. Mostly returned on the way down.</p><div class="uses"><a class="chip" href="#driving-grade">GRADE</a><a class="chip" href="#driving-speed">SPEED</a></div></div></article>
+<article class="item s2" id="driving-altitude"><a class="shot" href="img/guide/value-altitude.png"><img src="img/guide/value-altitude.png" alt="ALTITUDE" loading="lazy"></a><div><h3>ALTITUDE <span class="src gps">Phone</span></h3><p>Height above sea level, from GPS.</p></div></article>
+<article class="item s2" id="driving-grade"><a class="shot" href="img/guide/value-grade.png"><img src="img/guide/value-grade.png" alt="GRADE" loading="lazy"></a><div><h3>GRADE <span class="src calc">Calculated</span></h3><p>The slope of the road, from the car's own sensors, so it needs neither GPS nor a barometer in the phone. Plus is uphill.</p><div class="uses"><span class="chip">car's G sensor (ECU 28)</span><a class="chip" href="#driving-speed">SPEED</a></div></div></article>
+<article class="item s2" id="driving-odometer"><a class="shot" href="img/guide/value-odometer.png"><img src="img/guide/value-odometer.png" alt="ODOMETER" loading="lazy"></a><div><h3>ODOMETER <span class="src ecu">ECU 60</span></h3><p>Total distance, as the car counts it.</p></div></article>
+<article class="item s2" id="driving-torque"><a class="shot" href="img/guide/value-torque.png"><img src="img/guide/value-torque.png" alt="TORQUE" loading="lazy"></a><div><h3>TORQUE <span class="src ecu">ECU 01</span></h3><p>What the motor is asked for, in newton-metres. Negative while regenerating and when reversing; the motor&#x27;s most is about 315.</p></div></article>
+<article class="item s2" id="driving-accelerator"><a class="shot" href="img/guide/value-accelerator.png"><img src="img/guide/value-accelerator.png" alt="ACCELERATOR" loading="lazy"></a><div><h3>ACCELERATOR <span class="src ecu">ECU 07</span></h3><p>How far the accelerator is pressed, in percent of its travel. Asked every cycle while shown, so other readings update a little slower.</p></div></article>
+<article class="item s2" id="driving-regen"><a class="shot" href="img/guide/value-regen_power.png"><img src="img/guide/value-regen_power.png" alt="REGEN" loading="lazy"></a><div><h3>REGEN <span class="src calc">Calculated</span></h3><p>Power the motor is giving back to the battery now: its torque times its speed. 0 while driving and in reverse.</p><div class="uses"><a class="chip" href="#driving-torque">TORQUE</a></div></div></article>
+<article class="item s2" id="driving-regen-pct"><a class="shot" href="img/guide/value-regen_pct.png"><img src="img/guide/value-regen_pct.png" alt="REGEN %" loading="lazy"></a><div><h3>REGEN % <span class="src calc">Calculated</span></h3><p>How much of the motor's braking you are using. At 100 % it has no more to give: the tile turns teal with a brake icon when the friction brakes take over. Keep it under 100 and nothing is lost to the discs.</p><div class="uses"><a class="chip" href="#driving-torque">TORQUE</a><span class="chip">brake pressure (ECU 28)</span></div></div></article>
+<article class="item s2" id="driving-regen-brakes"><a class="shot" href="img/guide/value-regen_brakes.png"><img src="img/guide/value-regen_brakes.png" alt="REGEN / BRAKES" loading="lazy"></a><div><h3>REGEN / BRAKES <span class="src calc">Calculated</span></h3><p>Two lamps. REGEN lights when the motor brakes the car, BRAKES when the friction brakes hold 2 bar or more, pedal or not: with a cold pack the car adds them in Single Pedal too. Both lit: regen and friction together.</p><div class="uses"><a class="chip" href="#driving-torque">TORQUE</a><span class="chip">brake pressure (ECU 28)</span></div></div></article>
+<article class="item s2" id="driving-motor-energy"><a class="shot" href="img/guide/value-motor_energy.png"><img src="img/guide/value-motor_energy.png" alt="MOTOR ENERGY" loading="lazy"></a><div><h3>MOTOR ENERGY <span class="src calc">Calculated</span></h3><p>Energy the motor has taken from the battery this drive.</p><div class="uses"><a class="chip" href="#driving-power">POWER</a></div></div></article>
+<article class="item s2" id="driving-regen-energy"><a class="shot" href="img/guide/value-regen_energy.png"><img src="img/guide/value-regen_energy.png" alt="REGEN ENERGY" loading="lazy"></a><div><h3>REGEN ENERGY <span class="src calc">Calculated</span></h3><p>Energy the motor has put back into the battery this drive.</p><div class="uses"><a class="chip" href="#driving-power">POWER</a></div></div></article></div>
+<div class="items full"><article class="item s6" id="driving-regen-brakes-wide"><a class="shot" href="img/guide/value-regen_brakes-wide.png"><img src="img/guide/value-regen_brakes-wide.png" alt="REGEN / BRAKES · wide" loading="lazy"></a><div><h3>REGEN / BRAKES · wide <span class="src calc">Calculated</span></h3><p>The two lamps side by side, each with its figure: the regen power and the brake pressure.</p><div class="uses"><a class="chip" href="#driving-regen-brakes">REGEN / BRAKES</a></div></div></article></div>
+<h2 id="range-and-consumption">Range and consumption</h2>
+<div class="items">
+<article class="item s2" id="range-and-consumption-range-now"><a class="shot" href="img/guide/value-range-current.png"><img src="img/guide/value-range-current.png" alt="RANGE NOW" loading="lazy"></a><div><h3>RANGE NOW <span class="src calc">Calculated</span></h3><p>Charge left divided by the last five kilometres&#x27; consumption. Swings with every hill.</p><div class="uses"><a class="chip" href="#battery-energy">ENERGY LEFT</a><a class="chip" href="#range-and-consumption-using">USING</a></div></div></article>
+<article class="item s2" id="range-and-consumption-range-avg"><a class="shot" href="img/guide/value-range-average.png"><img src="img/guide/value-range-average.png" alt="RANGE AVG" loading="lazy"></a><div><h3>RANGE AVG <span class="src calc">Calculated</span></h3><p>From this drive&#x27;s consumption. A drive ends after five minutes off.</p><div class="uses"><a class="chip" href="#battery-energy">ENERGY LEFT</a><a class="chip" href="#range-and-consumption-using-avg">USING AVG</a></div></div></article>
+<article class="item s2" id="range-and-consumption-range-chg"><a class="shot" href="img/guide/value-range-since_charge.png"><img src="img/guide/value-range-since_charge.png" alt="RANGE CHG" loading="lazy"></a><div><h3>RANGE CHG <span class="src calc">Calculated</span></h3><p>From everything since the last charge, across drives and days.</p><div class="uses"><a class="chip" href="#battery-energy">ENERGY LEFT</a><a class="chip" href="#range-and-consumption-using-chg">USING CHG</a></div></div></article>
+<article class="item s2" id="range-and-consumption-range-car"><a class="shot" href="img/guide/value-range-vehicle.png"><img src="img/guide/value-range-vehicle.png" alt="RANGE CAR" loading="lazy"></a><div><h3>RANGE CAR <span class="src ecu">ECU 60</span></h3><p>The car&#x27;s own estimate.</p></div></article>
+<article class="item s2" id="range-and-consumption-range"><a class="shot" href="img/guide/value-range-both.png"><img src="img/guide/value-range-both.png" alt="RANGE" loading="lazy"></a><div><h3>RANGE <span class="src calc">Calculated</span></h3><p>NOW large, with AVG and CAR under it.</p><div class="uses"><a class="chip" href="#battery-energy">ENERGY LEFT</a><a class="chip" href="#range-and-consumption-using">USING</a><a class="chip" href="#range-and-consumption-range-car">RANGE CAR</a></div></div></article>
+<article class="item s2" id="range-and-consumption-using"><a class="shot" href="img/guide/value-using-now.png"><img src="img/guide/value-using-now.png" alt="USING" loading="lazy"></a><div><h3>USING <span class="src calc">Calculated</span></h3><p>Consumption over the last five kilometres.</p><div class="uses"><a class="chip" href="#driving-power">POWER</a><a class="chip" href="#driving-odometer">ODOMETER</a><a class="chip" href="#driving-speed">SPEED</a></div></div></article>
+<article class="item s2" id="range-and-consumption-using-avg"><a class="shot" href="img/guide/value-using-trip.png"><img src="img/guide/value-using-trip.png" alt="USING AVG" loading="lazy"></a><div><h3>USING AVG <span class="src calc">Calculated</span></h3><p>Consumption over this drive.</p><div class="uses"><a class="chip" href="#driving-power">POWER</a><a class="chip" href="#driving-odometer">ODOMETER</a><a class="chip" href="#driving-speed">SPEED</a></div></div></article>
+<article class="item s2" id="range-and-consumption-using-chg"><a class="shot" href="img/guide/value-using-since-charge.png"><img src="img/guide/value-using-since-charge.png" alt="USING CHG" loading="lazy"></a><div><h3>USING CHG <span class="src calc">Calculated</span></h3><p>Consumption since the last charge.</p><div class="uses"><a class="chip" href="#battery-charge">CHARGE</a><a class="chip" href="#driving-odometer">ODOMETER</a><a class="chip" href="#driving-power">POWER</a></div></div></article>
+<article class="item s2" id="range-and-consumption-best-min"><a class="shot" href="img/guide/value-best_minute.png"><img src="img/guide/value-best_minute.png" alt="BEST MINUTE" loading="lazy"></a><div><h3>BEST MINUTE <span class="src calc">Calculated</span></h3><p>Most economical minute of the last hour. Standing still does not count.</p><div class="uses"><a class="chip" href="#driving-power">POWER</a><span class="chip">Phone GPS distance</span></div></div></article>
+<article class="item s2" id="range-and-consumption-worst-min"><a class="shot" href="img/guide/value-worst_minute.png"><img src="img/guide/value-worst_minute.png" alt="WORST MINUTE" loading="lazy"></a><div><h3>WORST MINUTE <span class="src calc">Calculated</span></h3><p>Least economical minute of the last hour.</p><div class="uses"><a class="chip" href="#driving-power">POWER</a><span class="chip">Phone GPS distance</span></div></div></article>
+
+<article class="item s2" id="range-and-consumption-using-car"><a class="shot" href="img/guide/value-using-car.png"><img src="img/guide/value-using-car.png" alt="USING CAR" loading="lazy"></a><div><h3>USING CAR <span class="src ecu">ECU 60</span></h3><p>The car&#x27;s own instant consumption, the figure its dashboard gauge shows. While regenerating the car sends 0, so the app&#x27;s own figure stands in, negative and green.</p></div></article>
+<article class="item s2" id="range-and-consumption-using-inst"><a class="shot" href="img/guide/value-using-instant.png"><img src="img/guide/value-using-instant.png" alt="USING INST" loading="lazy"></a><div><h3>USING INST <span class="src calc">Calculated</span></h3><p>Power divided by speed, right now. Negative and green while regenerating; a dash below 5 km/h.</p><div class="uses"><a class="chip" href="#driving-power">POWER</a><a class="chip" href="#driving-speed">SPEED</a></div></div></article></div>
+<div class="items full"><article class="item s6" id="range-and-consumption-using-both"><a class="shot" href="img/guide/value-using-both.png"><img src="img/guide/value-using-both.png" alt="USING · Both" loading="lazy"></a><div><h3>USING · Both <span class="src calc">Calculated</span></h3><p>On a wide tile: the last five kilometres large, with the trip, since-charge, car and instant figures beside it.</p><div class="uses"><a class="chip" href="#range-and-consumption-using">USING</a><a class="chip" href="#range-and-consumption-using-car">USING CAR</a><a class="chip" href="#range-and-consumption-using-inst">USING INST</a></div></div></article></div>
+<h2 id="heating-and-12-v">Heating and 12 V</h2>
+<div class="items">
+<article class="item s2" id="heating-and-12-v-aux-power"><a class="shot" href="img/guide/value-aux_power.png"><img src="img/guide/value-aux_power.png" alt="AUX LOAD" loading="lazy"></a><div><h3>AUX LOAD <span class="src ecu">ECU 15</span></h3><p>Everything besides the motor: climate, battery heating, the 12 V side.</p></div></article>
+<article class="item s2" id="heating-and-12-v-climate"><a class="shot" href="img/guide/value-climate.png"><img src="img/guide/value-climate.png" alt="CLIMATE" loading="lazy"></a><div><h3>CLIMATE <span class="src calc">Calculated</span></h3><p>Cabin heating and cooling, worked out from the aux power.</p><div class="uses"><a class="chip" href="#heating-and-12-v-aux-power">AUX LOAD</a><a class="chip" href="#heating-and-12-v-12v-load">12V LOAD</a><a class="chip" href="#heating-and-12-v-batt-heat">PACK HEAT</a></div></div></article>
+<article class="item s2" id="heating-and-12-v-12v-load"><a class="shot" href="img/guide/value-dcdc.png"><img src="img/guide/value-dcdc.png" alt="12V LOAD" loading="lazy"></a><div><h3>12V LOAD <span class="src ecu">ECU 15</span></h3><p>The 12 V side: heated seats, lights, wipers, screens.</p></div></article>
+<article class="item s2" id="heating-and-12-v-batt-heat"><a class="shot" href="img/guide/value-battery_heat.png"><img src="img/guide/value-battery_heat.png" alt="PACK HEAT" loading="lazy"></a><div><h3>PACK HEAT <span class="src ecu">ECU 15</span></h3><p>Power going into warming the battery. Zero most of the time.</p></div></article>
+<article class="item s2" id="heating-and-12-v-heating-cost"><a class="shot" href="img/guide/value-heating_cost.png"><img src="img/guide/value-heating_cost.png" alt="HEATING COST" loading="lazy"></a><div><h3>HEATING COST <span class="src calc">Calculated</span></h3><p>About how much further the charge left would go with climate off, from the last ten minutes. High at the start while the cabin warms.</p><div class="uses"><a class="chip" href="#heating-and-12-v-climate">CLIMATE</a><a class="chip" href="#heating-and-12-v-aux-power">AUX LOAD</a><a class="chip" href="#battery-energy">ENERGY LEFT</a><a class="chip" href="#range-and-consumption-using">USING</a></div></div></article>
+<article class="item s2" id="heating-and-12-v-12v"><a class="shot" href="img/guide/value-aux.png"><img src="img/guide/value-aux.png" alt="12V BATT" loading="lazy"></a><div><h3>12V BATT <span class="src ecu">ECU 01</span></h3><p>The 12 V battery's own voltage. About 14 V with the car on.</p></div></article>
+<article class="item s2" id="heating-and-12-v-outside"><a class="shot" href="img/guide/value-outside.png"><img src="img/guide/value-outside.png" alt="OUTSIDE" loading="lazy"></a><div><h3>OUTSIDE <span class="src ecu">ECU 60</span></h3><p>Outside air temperature, as the car reports it.</p></div></article>
+<article class="item s2" id="heating-and-12-v-charger"><a class="shot" href="img/guide/value-charger.png"><img src="img/guide/value-charger.png" alt="CHARGER TEMP" loading="lazy"></a><div><h3>CHARGER TEMP <span class="src ecu">ECU 15</span></h3><p>On-board charger temperature. Up to ~70 °C after a full-rate AC charge, cooling over an hour.</p></div></article>
+<article class="item s2" id="heating-and-12-v-cabin"><a class="shot" href="img/guide/value-cabin.png"><img src="img/guide/value-cabin.png" alt="CABIN" loading="lazy"></a><div><h3>CABIN <span class="src ecu">ECU 01</span></h3><p>Air temperature inside the car, as the battery&#x27;s controller reads it.</p></div></article>
+<article class="item s2" id="heating-and-12-v-12v-soc"><a class="shot" href="img/guide/value-aux_soc.png"><img src="img/guide/value-aux_soc.png" alt="12V SOC" loading="lazy"></a><div><h3>12V SOC <span class="src ecu">ECU 07</span></h3><p>The 12 V battery&#x27;s charge, from the car&#x27;s own battery sensor. Updates about every 2 minutes.</p></div></article>
+<article class="item s2" id="heating-and-12-v-12v-current"><a class="shot" href="img/guide/value-aux_current.png"><img src="img/guide/value-aux_current.png" alt="12V CURRENT" loading="lazy"></a><div><h3>12V CURRENT <span class="src ecu">ECU 07</span></h3><p>Into the 12 V battery (+, the DC/DC charging it) or out of it (−).</p></div></article>
+<article class="item s2" id="heating-and-12-v-12v-temp"><a class="shot" href="img/guide/value-aux_temp.png"><img src="img/guide/value-aux_temp.png" alt="12V TEMP" loading="lazy"></a><div><h3>12V TEMP <span class="src ecu">ECU 07</span></h3><p>The 12 V battery&#x27;s temperature.</p></div></article>
+<article class="item s2" id="heating-and-12-v-power-use"><a class="shot" href="img/guide/value-power_use.png"><img src="img/guide/value-power_use.png" alt="POWER USE" loading="lazy"></a><div><h3>POWER USE <span class="src calc">Calculated</span></h3><p>Where the battery&#x27;s power goes now: drive, climate, the 12 V side and battery heating under the total. Parked, the parts add up to the total.</p><div class="uses"><a class="chip" href="#heating-and-12-v-aux-power">AUX LOAD</a><a class="chip" href="#heating-and-12-v-climate">CLIMATE</a><a class="chip" href="#heating-and-12-v-12v-load">12V LOAD</a><a class="chip" href="#heating-and-12-v-batt-heat">PACK HEAT</a></div></div></article>
+<article class="item s2" id="heating-and-12-v-aux-energy"><a class="shot" href="img/guide/value-aux_energy.png"><img src="img/guide/value-aux_energy.png" alt="AUX ENERGY" loading="lazy"></a><div><h3>AUX ENERGY <span class="src calc">Calculated</span></h3><p>Energy climate, the 12 V side and pack heating have used this drive.</p><div class="uses"><a class="chip" href="#heating-and-12-v-aux-power">AUX LOAD</a></div></div></article></div>
+<div class="items full"><article class="item s6" id="heating-and-12-v-12v-soc-wide"><a class="shot" href="img/guide/value-aux_soc-wide.png"><img src="img/guide/value-aux_soc-wide.png" alt="12V SOC · wide" loading="lazy"></a><div><h3>12V SOC · wide <span class="src ecu">ECU 07</span></h3><p>The charge with the temperature, current and voltage beside it.</p><div class="uses"><a class="chip" href="#heating-and-12-v-12v-soc">12V SOC</a></div></div></article><article class="item s6" id="heating-and-12-v-power-use-wide"><a class="shot" href="img/guide/value-power_use-wide.png"><img src="img/guide/value-power_use-wide.png" alt="POWER USE · wide" loading="lazy"></a><div><h3>POWER USE · wide <span class="src calc">Calculated</span></h3><p>The total with its parts beside it.</p><div class="uses"><a class="chip" href="#heating-and-12-v-power-use">POWER USE</a></div></div></article></div>
+<h2 id="drivetrain-and-cooling">Drivetrain and cooling</h2>
+<div class="items">
+<article class="item s2" id="drivetrain-and-cooling-drivetrain"><a class="shot" href="img/guide/value-drivetrain_temp.png"><img src="img/guide/value-drivetrain_temp.png" alt="DRIVETRAIN" loading="lazy"></a><div><h3>DRIVETRAIN <span class="src ecu">ECU 02</span></h3><p>The hottest of the motor, its winding and the inverter. Turns amber while the car holds torque back at low speed. Updates about every 30 s.</p></div></article>
+<article class="item s2" id="drivetrain-and-cooling-magnet"><a class="shot" href="img/guide/value-magnet.png"><img src="img/guide/value-magnet.png" alt="MAGNET" loading="lazy"></a><div><h3>MAGNET <span class="src ecu">ECU 02</span></h3><p>The motor&#x27;s magnet temperature. Updates about every 2 minutes.</p></div></article>
+<article class="item s2" id="drivetrain-and-cooling-gear-oil"><a class="shot" href="img/guide/value-gear_oil.png"><img src="img/guide/value-gear_oil.png" alt="GEAR OIL" loading="lazy"></a><div><h3>GEAR OIL <span class="src ecu">ECU 02</span></h3><p>The reduction gear&#x27;s oil temperature. Updates about every 2 minutes.</p></div></article>
+<article class="item s2" id="drivetrain-and-cooling-reactor"><a class="shot" href="img/guide/value-reactor.png"><img src="img/guide/value-reactor.png" alt="REACTOR" loading="lazy"></a><div><h3>REACTOR <span class="src ecu">ECU 06</span></h3><p>The voltage converter&#x27;s coil temperature. Updates about every 2 minutes.</p></div></article>
+<article class="item s2" id="drivetrain-and-cooling-drive-coolant"><a class="shot" href="img/guide/value-drive_coolant.png"><img src="img/guide/value-drive_coolant.png" alt="DRIVE COOLANT" loading="lazy"></a><div><h3>DRIVE COOLANT <span class="src ecu">ECU 06</span></h3><p>The drive unit&#x27;s coolant, the loop the radiator serves. Updates about every 2 minutes.</p></div></article>
+<article class="item s2" id="drivetrain-and-cooling-coolant"><a class="shot" href="img/guide/value-coolant.png"><img src="img/guide/value-coolant.png" alt="COOLANT" loading="lazy"></a><div><h3>COOLANT <span class="src ecu">ECU 01</span></h3><p>The battery loop&#x27;s coolant, the warmest of its four sensors.</p></div></article>
+<article class="item s2" id="drivetrain-and-cooling-radiator-fan"><a class="shot" href="img/guide/value-fan_speed.png"><img src="img/guide/value-fan_speed.png" alt="RADIATOR FAN" loading="lazy"></a><div><h3>RADIATOR FAN <span class="src ecu">ECU 01</span></h3><p>The radiator fan&#x27;s speed. It serves the drive unit, the battery loop and the A/C condenser.</p></div></article>
+<article class="item s2" id="drivetrain-and-cooling-pack-pump"><a class="shot" href="img/guide/value-pump_speed.png"><img src="img/guide/value-pump_speed.png" alt="PACK PUMP" loading="lazy"></a><div><h3>PACK PUMP <span class="src ecu">ECU 01</span></h3><p>The battery loop&#x27;s water pump. About 2000 rpm whenever the car is on.</p></div></article>
+<article class="item s2" id="drivetrain-and-cooling-temperatures"><a class="shot" href="img/guide/value-temperatures.png"><img src="img/guide/value-temperatures.png" alt="TEMPERATURES" loading="lazy"></a><div><h3>TEMPERATURES <span class="src calc">Calculated</span></h3><p>Outside, cabin, battery pack, drivetrain, coolant and the 12 V battery, one row each.</p><div class="uses"><a class="chip" href="#heating-and-12-v-outside">OUTSIDE</a><a class="chip" href="#heating-and-12-v-cabin">CABIN</a><a class="chip" href="#battery-pack-temp">PACK TEMP</a></div></div></article></div>
+<div class="items full"><article class="item s6" id="drivetrain-and-cooling-drivetrain-wide"><a class="shot" href="img/guide/value-drivetrain_temp-wide.png"><img src="img/guide/value-drivetrain_temp-wide.png" alt="DRIVETRAIN · wide" loading="lazy"></a><div><h3>DRIVETRAIN · wide <span class="src ecu">ECU 02</span></h3><p>The hottest drivetrain part with the magnet, gear oil, reactor and coolant beside it.</p><div class="uses"><a class="chip" href="#drivetrain-and-cooling-drivetrain">DRIVETRAIN</a></div></div></article><article class="item s6" id="drivetrain-and-cooling-coolant-wide"><a class="shot" href="img/guide/value-coolant-wide.png"><img src="img/guide/value-coolant-wide.png" alt="COOLANT · wide" loading="lazy"></a><div><h3>COOLANT · wide <span class="src ecu">ECU 01</span></h3><p>The battery loop&#x27;s coolant with the drive coolant, radiator fan and pack pump beside it.</p><div class="uses"><a class="chip" href="#drivetrain-and-cooling-coolant">COOLANT</a></div></div></article><article class="item s6" id="drivetrain-and-cooling-temperatures-wide"><a class="shot" href="img/guide/value-temperatures-wide.png"><img src="img/guide/value-temperatures-wide.png" alt="TEMPERATURES · wide" loading="lazy"></a><div><h3>TEMPERATURES · wide <span class="src calc">Calculated</span></h3><p>The six temperatures in one row.</p><div class="uses"><a class="chip" href="#drivetrain-and-cooling-temperatures">TEMPERATURES</a></div></div></article></div>
+<h2 id="charging">Charging</h2>
+<div class="items"><article class="item s2" id="charging-mains"><a class="shot" href="img/guide/value-mains.png"><img src="img/guide/value-mains.png" alt="MAINS" loading="lazy"></a><div><h3>MAINS <span class="src ecu">ECU 15</span></h3><p>Voltage at the charging inlet: about 230 V on an AC charger, a dash with no mains connected. Shown here from an invented charge.</p></div></article><article class="item s2" id="charging-evse-limit"><a class="shot" href="img/guide/value-evse_limit.png"><img src="img/guide/value-evse_limit.png" alt="STATION LIMIT" loading="lazy"></a><div><h3>STATION LIMIT <span class="src calc">Calculated</span></h3><p>The most current the charging station offers, read from its pilot signal: a 32 A wallbox reads 32, a charger on a household socket much less. A dash with no cable plugged in.</p><div class="uses"><span class="chip">pilot duty (ECU 15)</span></div></div></article>
+<article class="item s2" id="charging-dc-limit"><a class="shot" href="img/guide/value-dc_limit.png"><img src="img/guide/value-dc_limit.png" alt="DC LIMIT" loading="lazy"></a><div><h3>DC LIMIT <span class="src ecu">ECU 15</span></h3><p>The most power the DC fast charger offers, with the current the car asks for under it. A dash when not on DC.</p></div></article>
+<article class="item s2" id="charging-time-to-full"><a class="shot" href="img/guide/value-car_time_to_full.png"><img src="img/guide/value-car_time_to_full.png" alt="TIME TO FULL" loading="lazy"></a><div><h3>TIME TO FULL <span class="src ecu">ECU 15</span></h3><p>The car&#x27;s own time left to a full charge. A dash when not charging.</p></div></article></div>
+    </main>
+  </div>
+  </section>
+
+<section class="panel" id="screen-designer" data-page="page-designer" aria-label="Tile designer">
+  <div class="guide steps">
+    <main>
+      <h1 id="designer-page">Tile designer</h1>
+      <p class="meta">Every tile can be moved, resized, renamed, recoloured, and given limits and a graph. The pencil in the top bar
+      arranges the dashboard; the handle on a tile opens its designer. Pictures: a real drive replayed.</p>
+      <section class="step" id="designer-arrange">
+        <a class="shot" href="img/guide/screen-designer-arrange.png"><img src="img/guide/screen-designer-arrange.png" alt="The dashboard in Arrange mode, with the handles on each tile" loading="lazy"></a>
+        <div>
+          <h2>Arranging the dashboard</h2>
+          <p>The pencil in the top bar puts the dashboard in Arrange mode. Each tile gets three handles.</p>
+          <ul>
+            <li><strong>Move:</strong> hold a tile to pick it up, then drop it on another.</li>
+            <li><strong>Resize:</strong> pull the handle in the bottom-right corner.</li>
+            <li><strong>Remove:</strong> the red cross at the top right.</li>
+            <li><strong>Design:</strong> the handle in the bottom-left corner opens the tile designer.</li>
+          </ul>
+          <p><strong>Add</strong> lists every reading and widget by topic. The grey figure on a chip is how often its reading is asked
+          again; placing more tiles does not slow anything down. A dimmed chip is a reading past what your adapter returns: it reads as
+          a dash until a roomier adapter is chosen. <strong>Reset</strong> puts the default dashboard back (tap it twice). Portrait and
+          landscape are arranged separately: turn the phone to arrange the other. With the phone on its side the designer shows the
+          whole dashboard beside the tile's settings.</p>
+        </div>
+      </section>
+      <section class="step" id="designer-change">
+        <a class="shot" href="img/guide/screen-designer-change.png"><img src="img/guide/screen-designer-change.png" alt="Change: the list of readings and widgets to swap the tile for" loading="lazy"></a>
+        <div>
+          <h2>Change</h2>
+          <p><strong>Change</strong> at the top of the designer swaps the tile for another reading or widget, with a search. The size
+          stays; a reading changed to another keeps its label, colours, limits and graph.</p>
+          <p>The marks on a chip say what it draws: several figures, a chart or a picture. The grey figure is how often it refreshes.</p>
+        </div>
+      </section>
+      <section class="step" id="designer-size">
+        <a class="shot" href="img/guide/screen-designer-size.png"><img src="img/guide/screen-designer-size.png" alt="Size tab: width, height and presets" loading="lazy"></a>
+        <div>
+          <h2>Size</h2>
+          <p>The designer shows the tile live at the top, as it will look on the dashboard, with the tabs under it. What you set is for
+          this tile only: two USING tiles can show different figures in different colours. <strong>Done</strong> keeps the changes,
+          <strong>Cancel</strong> drops them.</p>
+          <p><strong>Width</strong> and <strong>Height</strong> in cells, from one row high up to the whole row and six down, or a preset. A standard
+          tile is two rows high; a tile with a vertical bar can be one cell wide. Some tiles show
+          more with room: DRIVETRAIN, COOLANT, 12V SOC, POWER USE and USING on Both list their other figures beside or under the main one
+          on a tile four wide, or three wide and taller. Those tiles also get their own layout, label and figure sizes on the Text tab.</p>
+        </div>
+      </section>
+      <section class="step" id="designer-text">
+        <a class="shot" href="img/guide/screen-designer-text.png"><img src="img/guide/screen-designer-text.png" alt="Text tab: label, value size, weight and decimals" loading="lazy"></a>
+        <div>
+          <h2>Text</h2>
+          <ul>
+            <li><strong>Label:</strong> rename the tile, or hide the name.</li>
+            <li><strong>Layout:</strong> <em>Stacked</em> (label over number), <em>One line</em>, or <em>Label left</em> with a larger number
+            on the right. <em>Auto</em> picks one by the tile's size.</li>
+            <li><strong>Value size</strong> in seven steps, the middle one the usual size, and <strong>weight</strong> from thin to bold.
+            The number never outgrows the tile.</li>
+            <li><strong>Decimals:</strong> 0, 1 or 2.</li>
+            <li><strong>Unit:</strong> beside or under the number, by or under the label, or off.</li>
+            <li><strong>Description line:</strong> the small min / avg / max line under the number.</li>
+          </ul>
+        </div>
+      </section>
+      <section class="step" id="designer-basis">
+        <a class="shot" href="img/guide/screen-designer-text-basis.png"><img src="img/guide/screen-designer-text-basis.png" alt="Text tab, further down: units and basis" loading="lazy"></a>
+        <div>
+          <h2>Units and basis</h2>
+          <ul>
+            <li><strong>Units:</strong> this tile's own, whatever Settings say: km/kWh on one consumption tile and kWh/100km on another,
+            or PS for power.</li>
+            <li><strong>Basis</strong>, on RANGE and USING: which figure the tile shows. USING can show <strong>Now</strong> (the last five
+            kilometres), <strong>Trip average</strong>, <strong>Since charge</strong>, <strong>Car</strong> (the car's own instant figure,
+            as its dashboard gauge shows it), <strong>Instant</strong> (power ÷ speed, negative while regenerating) or
+            <strong>Both</strong> (Now, with the others beside it on a wide tile).</li>
+          </ul>
+        </div>
+      </section>
+      <section class="step" id="designer-colours">
+        <a class="shot" href="img/guide/screen-designer-colours.png"><img src="img/guide/screen-designer-colours.png" alt="Colours tab: a colour per part, for the dark and the light theme" loading="lazy"></a>
+        <div>
+          <h2>Colours</h2>
+          <p>Pick a colour for the label, the value, the unit and the description line, separately for the dark and the light theme. Tap
+          a circle to pick; the small dot on it is the theme colour it replaces.</p>
+          <p>Some tiles have their own colours here: REGEN / BRAKES its lamps, POWER USE coloured or white figures, Drive energy each of its
+          shares, a Group all its readings at once, the Car widget your paint. A graph can have a colour of its own.</p>
+        </div>
+      </section>
+      <section class="step" id="designer-limits">
+        <a class="shot" href="img/guide/screen-designer-limits.png"><img src="img/guide/screen-designer-limits.png" alt="Limits tab with one limit added" loading="lazy"></a>
+        <div>
+          <h2>Limits</h2>
+          <p>Add a limit <strong>below</strong> or <strong>above</strong> a number, in <strong>Warning</strong> amber,
+          <strong>Danger</strong> red or a colour you pick. While the reading is past it, the number turns that colour (and the bar, on a
+          tile with a bar). With several, the most extreme one wins. A limit here replaces the tile's own warning colour.</p>
+          <p>On REGEN / BRAKES the limits are where each lamp lights: the motor torque for regen, the brake pressure for the brakes
+          (2 bar; under that the sensor reads noise).</p>
+        </div>
+      </section>
+      <section class="step" id="designer-graph">
+        <a class="shot" href="img/guide/screen-designer-graph.png"><img src="img/guide/screen-designer-graph.png" alt="Graph tab: placement, kind, style and refresh" loading="lazy"></a>
+        <div>
+          <h2>Graph</h2>
+          <ul>
+            <li><strong>Placement:</strong> a slim graph above or below the number, a tall bar left or right of it, or the graph in place
+            of the number, which then sits small beside the label or is turned off.</li>
+            <li><strong>Kind:</strong> a horizontal or vertical bar for where the reading stands in its range, bars or a line for its recent
+            history. Some readings can also take a widget's drawing: the power bar, load per minute, the drive graph, next speed, the range
+            curve or the range bar.</li>
+            <li><strong>Style:</strong> plain, steps (fainter toward the empty end) or a scale in the power colours.</li>
+            <li><strong>Thickness</strong> of a bar: <em>Slim</em>, the same on every tile, or <em>Fill</em>, all the room there is, so a tile can
+            be the bar alone.</li>
+            <li><strong>Gauge reading:</strong> the bar can fill to another reading than the number above it, such as a charge bar on the
+            12 V tile.</li>
+            <li><strong>Refresh</strong> and <strong>points:</strong> seconds between samples and how many are drawn. The graph uses what the
+            app already reads and asks the car for nothing more.</li>
+            <li><strong>Range:</strong> Auto, or a fixed min and max.</li>
+            <li><strong>More bars:</strong> up to three more readings as bars beside this one, each in its own colour and range: power,
+            torque and the accelerator side by side.</li>
+          </ul>
+          <p>Widgets keep their own options on the same tabs: the power bar's hill split, aux and colour (As now or Stages), how many minutes the load chart and the
+          drive graph hold, the speed limits Next speed costs out.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</section>
+
+<section class="panel" id="screen-battery" data-page="page-battery" aria-label="Battery health">
+  <div class="guide screen">
+    <div class="phone-shots">
+      <a class="shot" href="img/guide/screen-battery.png"><img src="img/guide/screen-battery.png" alt="Battery health, Overview tab: health, and range by charge with the car's climate on and off" loading="lazy"></a>
+      <a class="shot" href="img/guide/screen-battery-range.png"><img src="img/guide/screen-battery-range.png" alt="Battery health, Overview tab: range by charge with the climate on and off, power limits and mode" loading="lazy"></a>
+      <a class="shot" href="img/guide/screen-battery-cells.png"><img src="img/guide/screen-battery-cells.png" alt="Battery health, Cells tab: the cell grid in the volts view" loading="lazy"></a>
+      <a class="shot" href="img/guide/screen-battery-capacity.png"><img src="img/guide/screen-battery-capacity.png" alt="Battery health, Cells tab: the capacity view" loading="lazy"></a>
+      <a class="shot" href="img/guide/screen-battery-history.png"><img src="img/guide/screen-battery-history.png" alt="Battery health, History tab: health over time" loading="lazy"></a>
+      <a class="shot" href="img/guide/screen-battery-counts.png"><img src="img/guide/screen-battery-counts.png" alt="Battery health, History tab: what the battery has counted since new" loading="lazy"></a>
+      <a class="shot" href="img/guide/screen-battery-parks.png"><img src="img/guide/screen-battery-parks.png" alt="Battery health, History tab: the list of parks" loading="lazy"></a>
+      <a class="shot" href="img/guide/screen-battery-12v.png"><img src="img/guide/screen-battery-12v.png" alt="Battery health, 12 V tab" loading="lazy"></a>
+    </div>
+    <main>
+      <h1 id="battery-page">Battery health</h1>
+      <p class="meta">Turn on <strong>Settings › Pages › Battery health</strong>; it appears as the battery icon in the bottom bar. Four tabs
+      across the top: <strong>OVERVIEW</strong>, <strong>CELLS</strong>, <strong>HISTORY</strong> and <strong>12 V</strong>. Pictures: a real drive replayed;
+      the parks are invented.</p>
+      <p>Tap the <strong>?</strong> beside a title for the in-app help. Every tab ends with a <strong>NOTES</strong> bar that opens
+      numbered explanations; the small (1), (2) on a card are the notes it refers to.</p>
+
+      <h2 id="battery-page-overview">Overview</h2>
+      <ul>
+        <li><strong>SOH</strong> is the pack's health: what it can hold now, in % of the rated 100.5 Ah, with the Ah beside it and
+        how far it has moved since the first saved charge. <strong>LINE L</strong> and <strong>LINE R</strong> under it give each of the
+        pack's two halves the same way.</li>
+        <li><strong>RANGE BY CHARGE</strong>: the range at every charge level, the app's and the car's, with a dot where you are now. A
+        point low down holds less energy than one near the top, so the line bends; the dotted straight line is what it would be if every % were
+        equal. Switch to <strong>Ah</strong> and it is nearly straight: it is the gauge that is uneven, not the battery. The car counts the
+        climate in, so it has two figures and two lines, <strong>CLIMATE ON</strong> and <strong>CLIMATE OFF</strong>: solid for how
+        the climate is now, dotted for the other way, once the car has shown both since the last charge. Before the first drive it uses the consumption since the
+        charge.</li>
+        <li><strong>PACK TEMP</strong> and <strong>INSULATION</strong>: the warmest sensor, and the resistance between the
+        high-voltage system and the car's body in kΩ, with the number of checks the battery has made. The car's measurement stops
+        at 1000 kΩ, so <strong>≥ 1000</strong> means 1000 kΩ or more, the normal healthy reading. While DC charging the car sends
+        no value and the card shows --.</li>
+        <li><strong>POWER LIMITS</strong>: the most the battery will give (<strong>DRIVE</strong>) and take back
+        (<strong>REGEN</strong>) right now, as a short burst (<strong>PEAK</strong>) and what it can keep up
+        (<strong>STEADY</strong>). Both drop when the pack is cold, drive near empty, regen near full. When every module reports
+        reduced power the page says so; steady regen comes back as the pack warms.</li>
+        <li><strong>MODE</strong>: the battery's own cold mode. It switches to <em>Cold</em> below about 10 °C on its coldest module and back
+        to <em>Normal</em> above 12 °C; while charging it stays Cold until about 22 °C. Only in Cold mode can the car heat the battery, and
+        it then limits regen.</li>
+        <li><strong>PACK THERMAL</strong>: the coolant temperatures, the pump and the radiator fan. A flame and a heater
+        figure appear while the car is heating the pack.</li>
+        <li><strong>WEAK CELLS</strong> names the cells that balance more than a typical cell, one list per line. Tap it to see
+        them on the cell map (CELLS › BALANCING). Until the car's counters have been read it says to open the page while connected.</li>
+        <li><strong>LINE L VS LINE R</strong> sets the two halves side by side: capacity, rated, the BMS's own usable-capacity
+        estimate, SoH, highest and lowest cell, spread and temperature. The bar is how they share the current, about half each;
+        under 5 A it turns grey and keeps the last real split. If one line pulls away from the other for weeks, that line is ageing faster.
+        <strong>BMS usable capacity</strong> reads low on a cold battery, about 8 points near 0 °C and about 30 at −5 °C, and climbs back as
+        it warms. That is not wear.</li>
+        <li><strong>LIFETIME BMS STATISTICS</strong>: energy out and charged in over the pack's life, full cycles per line, the
+        lowest and highest cell voltage ever recorded, and <strong>TEMP EVER</strong>, the coldest and hottest the battery has been. <strong>STORED
+        CAPACITY</strong>: the capacities the car has stored, oldest first, the current one last, with the <strong>CELL RESISTANCE</strong> of the
+        same periods under it. With more than eight, swipe the bars sideways for the older ones.</li>
+      </ul>
+      <aside class="callout" id="battery-page-parked">
+        <h4>"Points of charge went while parked"</h4>
+        <p>When the car connects again after at least half an hour parked, and the charge has fallen more than 1.5 points with the
+        odometer unchanged, a line at the top of the page says how much, once, until you press <strong>Dismiss</strong>. Climate left on,
+        a timer or an open door are the usual causes; cold alone can move the gauge a point or two overnight. If it keeps happening
+        with nothing switched on, have the car looked at.</p>
+      </aside>
+
+      <h2 id="battery-page-cells">Cells</h2>
+      <p>The 96 cells of one line, eight to a row, numbered from the top left. <strong>LINE L</strong> and <strong>LINE R</strong>
+      pick the line. Four buttons under it switch what each cell shows. The <strong>PACK MODULES °C</strong> card below gives the
+      six module temperatures of each line, the hottest in amber, and says <em>cold</em> when the battery limits power until the pack
+      passes about 13 °C.</p>
+      <ul>
+        <li><strong>VOLTS: which cell is highest and lowest right now.</strong> Blue is the lowest, red the highest, and
+        both change with the load. On a healthy pack all 96 of a line are within a few millivolts of each other, so the colours
+        rank the cells; they do not judge them. <strong>LOWEST CELL</strong> and <strong>HIGHEST CELL</strong> name them.</li>
+        <li><strong>MILLIOHMS: each cell's resistance, and this one is a verdict.</strong> Green is normal, under 10 %
+        above the middle of your own pack. Amber, 10 to 25 % above, is worth watching. Deep orange, 25 to 100 %, is a
+        warning. Red, resistance doubled, is the published end-of-life line for a cell. Cells that stand out are listed as cards.
+        The button stays grey until the current has moved by 20 A; a minute of ordinary driving with the page open does it,
+        standing still never will. The whole pack reads higher in the cold and lower when warm, so compare a cell with its
+        neighbours today, not with last week. Cells 9, 21, 33 and every twelfth after them can read high together while the
+        current changes, mostly in the cold. That comes from how the car measures them, so they are not flagged; one of them high
+        on its own still is.</li>
+        <li><strong>CAPACITY: what each cell holds, as the battery has learned it.</strong> Compare the cells with each other
+        rather than reading the number as the pack's size; the app says the scale is still being checked. The smallest cell sets what
+        the whole pack can hold. <strong>SMALLEST</strong>, <strong>LARGEST</strong> and <strong>SPREAD</strong> (in %) sum it up; a
+        few percent between smallest and largest is normal. It is asked for only while this view is open.</li>
+        <li><strong>BALANCING: which cells the battery has had to balance most.</strong> Grey cells keep pace, brighter grey is more;
+        amber to red are balanced less than a typical cell, the ones to look at. The button stays grey until the car's balance counters
+        have been read with this page open.</li>
+      </ul>
+      <aside class="callout" id="battery-page-relearn">
+        <h4>Every cell suddenly reads far less in CAPACITY</h4>
+        <p>Now and then, most often after a drive that takes the battery low, every cell drops together, on one car
+        from about 41 Ah to 23 Ah, and stay there for a day or two before coming back on their own. The battery is re-learning
+        its cells. It is not a fault and the pack's health does not move with it. Wait until the figures have settled before
+        comparing cells.</p>
+      </aside>
+
+      <h2 id="battery-page-history">History</h2>
+      <ul>
+        <li><strong>HEALTH OVER TIME</strong>: the pack's Ah at each saved charge, against the distance driven, with the rated new
+        capacity as the top line. <strong>LOSS/1000 KM</strong> and the figure 6,000 km ahead follow the average since new until three
+        charges spread over 30 days give a trend of their own. <strong>MEASURED</strong> is what your own charges put in, on the dash's
+        0 to 100 % scale: the middle value of every saved charge that covered at least 30 points and was read from start to finish;
+        <strong>CHARGES USED</strong> counts them. Compare it with the usable part of the pack, not with the 35.5 kWh of the whole
+        pack, and expect it a few percent above: a charge puts in a little more than driving takes back out.</li>
+        <li><strong>CHARGES SINCE NEW</strong>: the battery's own count, so charges from before you had the app are in it. How many were AC and
+        DC, the hours, and the share that started under 20 % (<strong>STARTED LOW</strong>) or ended over 90 % (<strong>ENDED HIGH</strong>). Many
+        DC charges, or many that end nearly full, age a battery faster.</li>
+        <li><strong>BATTERY ON, BY LENGTH</strong> and <strong>BATTERY TEMPERATURE WHILE ON</strong>: how long the battery was in use each time, and
+        how warm. <strong>PRE-HEATED</strong> is how long the car has heated itself while parked, <strong>MAIN RELAYS</strong> how often the
+        contactors have switched, normally twice each time the battery is on.</li>
+        <li><strong>PARKED SINCE NEW</strong>: how long the car stood, at what charge and battery temperature. A battery ages faster standing
+        nearly full, and faster still when warm: keep <strong>OVER 90 %</strong> and <strong>OVER 25 °C</strong> low.</li>
+        <li><strong>PARKS</strong>: each time the car stood for half an hour or more, how much charge it lost, and whether that was a drain or only the
+        gauge settling after a hard drive. A park in which the car warmed or cooled the cabin before the drive is marked
+        <strong>pre-heated</strong> or <strong>pre-cooled</strong> and does not count as a drain. Tap one for its start and end side by side.</li>
+        <li><strong>WEAK CELLS</strong>: each line's weakest cell in % of a typical one, at every reading of the battery's counters, and when it
+        fell behind. Below 85 % a cell counts as weak. It needs a second reading after a few full charges, and readings over 1,000 km to
+        say when.</li>
+        <li><strong>LINE BALANCE OVER TIME</strong>: line R's share of the current at each saved charge. Each line should carry half.</li>
+        <li><strong>CELL RESISTANCE (BMS) mΩ</strong>: the battery's own highest and lowest cell resistance, one sample a day,
+        grouped by pack temperature, so a cold day does not look like a worn battery. Compare a row with its own temperature band, not another. <strong>FIT L / R</strong> is the app's
+        own figure from this visit when the load has moved enough.</li>
+        <li><strong>CONTACTORS</strong>: how often the battery's main relays have closed (a drive normally counts one).</li>
+      </ul>
+      <p>The saved charges come from <a href="#page-charging">Charging</a>; with <strong>Save charging sessions</strong> off, the
+      history charts stay empty.</p>
+
+      <h2 id="battery-page-12v">12 V</h2>
+      <ul>
+        <li><strong>12 V BATTERY</strong>: the small battery that runs the locks, lights and computers. With the car on, the DC/DC
+        converter charges it and it reads about 14 V; about 12.5 V means it is not being charged. Parked, the car does not send it, so
+        <strong>LAST READ</strong> says when it was last seen. The figures kept with the drives read about 0.3 V lower than the live one. <strong>DC/DC</strong>, <strong>DC/DC TARGET</strong> and
+        <strong>DC/DC TEMP</strong> are the converter's load, target voltage and temperature.</li>
+        <li><strong>BATTERY SENSOR</strong>: the car's own 12 V sensor, read each time the app connects: charge,
+        current, temperature, and its estimates of the voltage at rest and under load.</li>
+        <li><strong>PARKED DRAIN</strong>: the car's record of its last five parks over an hour: how long, and the average draw in mA.
+        A park still drawing over 0.2 A three hours in had something left on, or a unit that did not go to sleep. If it keeps
+        happening with nothing left on, have the car checked: a flat 12 V battery stops the car starting.</li>
+        <li><strong>VOLTAGE, LAST DRIVES</strong>: the 12 V reading from each recent drive, and the lowest it read with the DC/DC off at
+        start-up and shutdown. A line that keeps sinking over months says the battery is weakening; have it tested.</li>
+      </ul>
+
+      <h2 id="battery-page-notes">While the page is open</h2>
+      <ul>
+        <li><strong>The dashboard may pause.</strong> Each line's 96 cells come in one large reply, so with the drive log off
+        the other readings wait until you leave the page. With the drive log on, everything keeps updating and the cells
+        refresh less often instead. With <strong>Settings › Prioritize screen data</strong> on, every page reads only what it shows;
+        an (i) in the top bar says when other readings are held back.</li>
+        <li><strong>You do not have to watch it.</strong> Whenever the cells are read, a cell crossing into a band
+        writes a line into the car log naming it, so a drive leaves a record with nobody looking.</li>
+      </ul>
+    </main>
+  </div>
+</section>
+
+<section class="panel" id="screen-charging" data-page="page-charging" aria-label="Charging">
+  <div class="guide screen">
+    <div class="phone-shots">
+      <a class="shot" href="img/guide/screen-charging-live.png"><img src="img/guide/screen-charging-live.png" alt="Charging page during a charge: state of charge, power, time to 80 %" loading="lazy"></a>
+      <a class="shot" href="img/guide/screen-charging-history.png"><img src="img/guide/screen-charging-history.png" alt="Charging page after a charge, saved charges grouped by month" loading="lazy"></a>
+    </div>
+    <main>
+      <h1 id="charging-page">Charging</h1>
+      <p class="meta">Turn on <strong>Settings › Pages › Charging</strong>; it appears as the bolt in the bottom bar. It
+      records every charge, open or not, and keeps the last one to look at afterwards. If you charge from a CHAdeMO socket, set
+      <strong>Settings › Car › Charger port</strong> to CHAdeMO, or the charger's own values stay empty. Pictures: invented data.</p>
+      <h2 id="charging-page-live">During a charge</h2>
+      <ul>
+        <li><strong>STATE OF CHARGE</strong> is the charge on the dash's scale, as a bar from 0 to 100 with a mark at the target. The chip
+        beside the page title says <strong>AC</strong> (a plug) or <strong>DC</strong> (a charging post) as the car reports it.</li>
+        <li><strong>POWER</strong> going into the battery, <strong>ADDED</strong> (the kWh put in so far) and <strong>TO 80 %</strong>
+        with the clock time it should be done. Past 80 the target becomes 100 %. They come from how fast the charge rose over the last
+        5 minutes and say <em>estimating</em> until there is enough to go on. The car's own limit is not sent over the diagnostic port,
+        so this is the app's estimate.</li>
+        <li><strong>AVERAGE</strong> (kWh added over the time so far), <strong>ENERGY TO 80</strong>, <strong>INLET</strong> (the
+        socket's temperature; two numbers when one pin runs hotter), and once the app can tell, <strong>FROM WALL</strong> (or
+        <strong>FROM STATION</strong> on DC) and <strong>LOSS</strong>. If the inlet gets hot the page says to check the plug, the cable
+        and the socket.</li>
+        <li><strong>The car says the bulk charge is complete</strong> appears once the car's own bulk phase is over; expect it to
+        charge slower to the end.</li>
+        <li>Under the curve: <strong>VOLTAGE</strong>, <strong>CURRENT</strong> and <strong>CAR SAYS</strong>, the car's own time to full.
+        <strong>CHARGE DETAILS</strong> shows what the station offers, what the car asks for and <strong>LIMITED BY</strong> (station or
+        car). On a DC charge <strong>WHO LIMITS IT</strong> shows charger max, what the car asks for and what is delivered.</li>
+        <li><strong>LEFT / RIGHT LINES</strong>, <strong>PACK MODULES °C</strong> and <strong>PACK THERMAL</strong>: the pack's two halves
+        side by side (amber where they differ), the module temperatures with the hottest in amber, and the coolant, pump and fan. A flame
+        and a heater figure mean part of the power is heating the pack, not filling it; nothing to do.</li>
+      </ul>
+      <h2 id="charging-page-curve">The power curve</h2>
+      <p>Power into the battery against charge time, or against charge level with <strong>SOC</strong>. A solid line
+      is what the app read; a dashed line is a stretch where nobody was reading, filled in at an estimated power, and the chip
+      says <strong>estimated</strong>. A dashed upright line marks where the car said bulk charge complete. Under it, while charging,
+      <strong>HIGHEST CELL</strong> follows the fullest cell with the car's charge target and cell limit dashed: near full the
+      car slows the charge to keep that cell under them. A weak cell shows first during a charge, running higher than the rest.
+      A dropout of up to 5 minutes, or an app restart, carries on the same charge. A longer gap, or a charge that
+      starts lower than the last one ended, starts a new one. A charge with the car switched off is kept for up to a week and finished
+      when you next switch it on.</p>
+      <h2 id="charging-page-after">After a charge</h2>
+      <p>Not charging, the page shows the <strong>LAST CHARGE</strong>: <strong>ADDED</strong>, <strong>DURATION</strong>, <strong>AVERAGE</strong>,
+      <strong>PEAK</strong>, <strong>ENDED</strong> (full, or stopped before or after the bulk charge was done), the inlet's
+      highest temperature, the pack's temperature from start to end, how long it was heated, and what the station offered. A chip
+      says <strong>Not reading the car</strong> or <strong>Cable in</strong>. With nothing saved yet it says it fills while the car takes a charge.</p>
+      <h2 id="charging-page-saved">Saved charges</h2>
+      <p>Charges are listed under <strong>SAVED CHARGES</strong>, newest first, grouped by month. A month's line shows its charges
+      and how many were deleted; tap it to fold the month. Open months show ENERGY, AC and DC in kWh. Each charge shows when it ran,
+      the kWh, how long, average and peak kW, an AC or DC chip, and the charge from and to. Turn on
+      <strong>Settings › Logs and files › Save charging sessions</strong> (it appears once the Charging page is on) so each charge is
+      kept as its own file. Tap a charge to draw it on the curve, tap again to go back. The three dots on a row open
+      <strong>Share</strong>, <strong>Edit</strong> and <strong>Delete</strong>. <strong>Edit</strong> corrects the start, the end and
+      the charge it ended at, and takes the charger's own energy and peak; the car's figures stay beside them and
+      <strong>LOSS</strong> follows from the two. Boxes left alone keep their value.
+      <strong>Delete</strong> asks first and removes the file for good. <em>Estimated</em> means part of the charge was not read.</p>
+      <aside class="callout" id="charging-page-unfinished">
+        <h4>"Unfinished charge"</h4>
+        <p>The car stopped charging while the adapter was asleep, so the log stops below where the car is now. If the charger told you
+        when it finished, its peak or the kWh, type them in and press <strong>Finish with this</strong>; empty boxes use the car's figures.
+        An AC charge that ended while the car slept is saved on its own.
+        <strong>Discard</strong> deletes that charge's log, after asking.</p>
+      </aside>
+      <aside class="callout" id="charging-page-missed">
+        <h4>"Charge not recorded" and "Charge not being read"</h4>
+        <p><strong>Charge not recorded</strong>: the car charged while the app was not reading it. It shows the charge it last saw, now,
+        and about the kWh added; enter what the charger told you (empty boxes use the car's figures) and press <strong>Save as a charge</strong>, or
+        <strong>Dismiss</strong>. If you drove between two missed charges it asks about both, the latest first. <strong>Charge not being read</strong>: the car stopped answering during a charge, as it does when
+        switched off or out of reach. <strong>Keep</strong> carries it on when the car answers again; <strong>End it now</strong> closes
+        it at what was recorded.</p>
+      </aside>
+    </main>
+  </div>
+</section>
+
+<section class="panel" id="screen-tyres" data-page="page-tyres" aria-label="TPMS">
+  <div class="guide screen">
+    <div class="phone-shots">
+      <a class="shot" href="img/guide/screen-tyres-setup.png"><img src="img/guide/screen-tyres-setup.png" alt="TPMS page, first start: enter the four pressures you set" loading="lazy"></a>
+      <a class="shot" href="img/guide/screen-tyres.png"><img src="img/guide/screen-tyres.png" alt="TPMS page: four tyres, the car's own TPMS record and the trend" loading="lazy"></a>
+    </div>
+    <main>
+      <h1 id="tyres-page">TPMS</h1>
+      <p class="meta">Turn on <strong>Settings › Pages › TPMS</strong>; it appears as the tyre in the bottom bar and takes effect on
+      the next connection. The page stays upright when the phone is turned. Pictures: a real drive replayed.</p>
+      <p>The Honda e has no pressure sensors. A tyre losing air rolls on a slightly smaller radius and turns faster
+      than the other three, and the car reports each wheel's speed and counts its
+      turning in fine steps. The page watches for that, the way the car's own
+      deflation warning does. It also shows the car's own TPMS record.</p>
+      <h2 id="tyres-page-start">Getting started</h2>
+      <ul>
+        <li><strong>Set all four tyres cold with a gauge</strong> to the pressures on the driver's door pillar, enter
+        them in bar, and press <strong>These are set - start learning</strong>.</li>
+        <li><strong>Drive.</strong> With the page open, about two minutes of steady driving between 30 and 130 km/h teaches it
+        these tyres. With the page closed, or under Android Auto, it keeps reading in the background and takes about ten minutes. The
+        chip beside the title shows <strong>Learning</strong> with a percentage, and <strong>LEARNED</strong> counts the minutes; a short
+        drive carries on where the last stopped.</li>
+        <li><strong>"Not counting · speed / power / braking / cornering"</strong> names why a moment is skipped: speed outside 30-130 km/h,
+        hard acceleration or regen, braking, or a corner.</li>
+        <li><strong>"Waiting for wheel speeds"</strong> / <strong>"No wheel speeds yet"</strong> after switching the page on: disconnect and connect once.
+        A car screen showing the dashboard pauses the wheel speeds while the page is open.</li>
+      </ul>
+      <h2 id="tyres-page-read">Reading it</h2>
+      <ul>
+        <li>The four tyres are drawn where they sit on the car. Each shows the pressure it would take to turn that fast, with a
+        <strong>±</strong>: the real value is inside it about 19 times in 20. Inside its ± it reads <strong>unchanged</strong>.
+        Until there is an estimate a card shows the tyre's share of speed instead.</li>
+        <li><strong>Orange</strong> is 7 % down, <strong>red</strong> 15 % down, well before the car's own warning. Neither shows while the drop is
+        inside the tyre's ±. Go and check that tyre with a gauge. The <a href="#widgets-tyres">Tyres tile</a> on the dashboard shows the same.</li>
+        <li><strong>TREND, PER DRIVE</strong>: a small chart for each tyre, one point a drive for the last 60, the pressure you set dashed.
+        A slow leak is one line sinking while the other three stay level.</li>
+        <li><strong>After pumping the tyres</strong>, press <strong>I've set the pressures again</strong> and enter
+        them, so it learns them afresh. If you reset TPMS at the dash, the page notices and relearns by itself.</li>
+        <li><strong>Learned before version 2.11.1?</strong> Press it once more: left and right tyres are then compared by the finer wheel counters,
+        with fewer false oranges.</li>
+      </ul>
+      <h2 id="tyres-page-car">The car's own TPMS</h2>
+      <p>The <strong>CAR'S TPMS</strong> card lists what the car itself recorded: <strong>CALIBRATED</strong> and the
+      <strong>ODOMETER</strong> at the last calibration, then each low-pressure warning or system fault, newest first, with the
+      distance, temperature and cause. Warnings from before the last calibration are dimmed. The car stores the four wheel speeds at
+      each warning; a wheel that read faster than the rest is the one to check first, and that tyre's card says <em>car warned at N km</em>.
+      It shows even before you have entered pressures.</p>
+      <p>The chip at its top is the <strong>brake fluid</strong> level, read with the wheel speeds. If it says low, have the brakes checked
+      before a long drive: low fluid comes with worn pads or a leak.</p>
+      <aside class="callout" id="tyres-page-limits">
+        <h4>What it cannot see</h4>
+        <p>All four going down together, since each tyre is compared with the others. It tells you to look, it is not a
+        gauge: check the pressures by hand now and then. The explanation is in the Notes at the foot of the page.</p>
+      </aside>
+    </main>
+  </div>
+</section>
+
+<section class="panel" id="screen-drive-log" data-page="page-drive-log" aria-label="Drive log">
+  <div class="guide screen">
+    <div class="phone-shots">
+      <a class="shot" href="img/guide/screen-drive-log.png"><img src="img/guide/screen-drive-log.png" alt="Drive log page: drives grouped by month with consumption bars" loading="lazy"></a>
+      <a class="shot" href="img/guide/screen-drive-page.png"><img src="img/guide/screen-drive-page.png" alt="A drive's own page: the route on a map, coloured by consumption, and its figures" loading="lazy"></a>
+      <a class="shot" href="img/guide/screen-drive-page-charts.png"><img src="img/guide/screen-drive-page-charts.png" alt="A drive's own page: drive, aux and regen in a table that adds up to what the drive used, and the charts" loading="lazy"></a>
+    </div>
+    <main>
+      <h1 id="drive-log-page">Drive log</h1>
+      <p class="meta">Turn on <strong>Settings › Pages › Drive log</strong> and allow location; it appears as the route icon in the
+      bottom bar. Pictures: invented drives on an invented route.</p>
+      <p>Each drive is saved as a GPX file, written as you drive, so it is complete even if the app closes on the way.
+      A new file starts with each drive and after a charge; if the car or the adapter picks up again within five
+      minutes, the same file carries on.</p>
+      <h2 id="drive-log-page-list">The list</h2>
+      <ul>
+        <li><strong>At the top</strong>: <strong>DRIVES</strong>, how many are kept, and <strong>STORAGE</strong>, what they take on the
+        phone. The share icon beside the title, <strong>Export all drives</strong>, sends every drive as a My Honda+ trips CSV. The import icon beside it brings in drives exported from
+        evDash (its .json files, several at once); they appear in the list marked <strong>EVDASH</strong>.</li>
+        <li><strong>By month</strong>, newest first. A month's line shows its name, its drives and how many were deleted; tap it to fold
+        the month, or tap its share icon to export that month as a trips CSV. Under it, <strong>DISTANCE</strong>, <strong>ENERGY</strong>
+        and <strong>CONSUMPTION</strong> for the month, both after regen. Deleted drives stay in the month's totals and in its export.</li>
+        <li><strong>Each drive</strong>: when it started and ended, the distance, how long it took, the average speed (both including
+        stops, as the car's trip meter does), the energy that left the pack and what regen put back. Under it a bar shows the drive's
+        consumption against its month's average, the tick: green at or under it, orange over. On a cold start <strong>heat</strong> and the last
+        part of the bar are what heating the pack took. Tap a drive to open its page.</li>
+        <li><strong>A dash</strong> means the drive cannot say: consumption needs at least a kilometre, and the
+        oldest drives have no used and regen figures.</li>
+        <li><strong>RECORDING</strong> marks the drive being written. It has no menu and cannot be shared or deleted until it ends.</li>
+        <li>The <strong>three dots</strong> on a drive open <strong>Share</strong>, which sends the file to Drive, a mail or a map app, and
+        <strong>Delete</strong>, which asks first and removes it from the phone for good.</li>
+      </ul>
+      <h2 id="drive-log-page-drive">A drive's page</h2>
+      <ul>
+        <li><strong>The map</strong> draws the route, each stretch coloured by what it used. The first and last 300 m are left off, so the
+        picture does not show where you live. Tap it to see it full screen. The map comes from OpenFreeMap; pick its look in
+        <strong>Settings › Theme and colours › Map style</strong>.</li>
+        <li><strong>The figures</strong>: distance, time and how long it stood, average moving speed, charge at the start and the end, top speed,
+        climb, and the outside, pack and cabin temperatures. <strong>CRUISE</strong>, on drives that used it, is the share and distance with
+        cruise control on.</li>
+        <li><strong>WHERE THE ENERGY WENT</strong>, in kWh and per 100 km: <strong>Drive</strong>, what the motor took before regen;
+        <strong>Aux</strong>, made up of cabin climate, the 12 V side and pack heating; and <strong>Regen</strong>, what came back.
+        Drive plus aux less regen is <strong>Used</strong>, the drive's consumption.</li>
+        <li><strong>The charts</strong>: speed and power, height and charge along the drive, with their scales. Climbs cost energy and descents give
+        some of it back. A bar under speed and power shows where cruise control was on, to about half a minute.</li>
+      </ul>
+      <h2 id="drive-log-page-files">The files</h2>
+      <p>The app adds a point every second, standing still too.</p>
+      <p>Each point carries the car's speed, power, current, pack voltage, the weakest cell's charge, energy used and
+      regenerated, consumption, road grade and altitude; a map app ignores all that and draws the route. <strong>Settings › Logs and
+      files › Extended driving data</strong> (it appears once the Drive log is on) adds the dash's charge, odometer, temperatures, range,
+      battery health and the right line's 96 cell voltages, about 10 MB an hour, from the next app start. Open a file in the
+      <a href="https://morvy.github.io/gpx-log-player/" rel="noopener">GPX Player</a> to replay it. Drives stay on the phone until
+      you delete them, unless <em>Delete logs over 30 days</em> is on in Settings (it needs a folder chosen).</p>
+    </main>
+  </div>
+</section>
+
+<section class="panel" id="screen-myhonda" data-page="page-myhonda" aria-label="My Honda">
+  <div class="guide screen">
+    <div class="phone-shots">
+      <a class="shot" href="img/guide/screen-myhonda.png"><img src="img/guide/screen-myhonda.png" alt="My Honda page near the car: Bluetooth and remote buttons, battery and car status" loading="lazy"></a>
+      <a class="shot" href="img/guide/screen-myhonda-key.png"><img src="img/guide/screen-myhonda-key.png" alt="My Honda settings: account, paid features, Bluetooth and Digital Key" loading="lazy"></a>
+    </div>
+    <main>
+      <h1 id="myhonda-page">My Honda</h1>
+      <p class="meta">Turn on <strong>Settings › Pages › My Honda</strong>, then sign in under <strong>My Honda settings</strong> with your My Honda+
+      account. Picture: an invented car.</p>
+      <p>What the car last reported to Honda's servers, the ones the My Honda+ app reads, so it works when the adapter is out of reach. The
+      first time, Honda sends a verification e-mail: copy the link in it and paste it into the app, without opening it. Your password is used to sign
+      in and is never saved.</p>
+      <h2 id="myhonda-page-read">Reading it</h2>
+      <ul>
+        <li><strong>The chip beside the title</strong> is how old Honda's data is; it turns amber after six hours. Pull the page down to read it
+        again. That does not wake the car.</li>
+        <li><strong>CAR</strong>: charge, range with the climate off and on, charging, the charge limits, doors, windows, lights, cabin temperature,
+        warning lamps, and where the car is parked, on a map.</li>
+        <li><strong>TRIPS</strong>: Honda's own trip history by month, which you can export.</li>
+        <li><strong>SCHEDULES</strong>: when the climate starts, and the times the car will not charge.</li>
+      </ul>
+      <h2 id="myhonda-page-remote">Remote control</h2>
+      <p>With a paid My Honda+ plan, turn on <strong>Enable paid features</strong>: lock, unlock, climate, start and stop charging, horn and lights,
+      find the car, fresh data from the car, the charge limits and the schedules. <strong>Press and hold</strong> a button until the phone
+      vibrates; a tap alone sends nothing. Honda can take a minute or more to answer.</p>
+      <p>The page can refresh by itself. Reading Honda's data does not wake the car, but asking the car itself for fresh data draws on its 12 V battery:
+      don't do that more often than every six hours.</p>
+      <h2 id="myhonda-page-bluetooth">Bluetooth and Digital Key</h2>
+      <p>The app can be the car's Digital Key instead of the My Honda+ app. The main advantage is speed: it is faster than the original app.
+      It needs a <strong>paid My Honda+ subscription</strong> from Honda.</p>
+      <ol>
+        <li>Switch Digital Key off in the My Honda+ app. Only one app can hold the car's key.</li>
+        <li>In <strong>My Honda settings</strong>, turn on <strong>Enable paid features</strong>, then <strong>Use Bluetooth when in range</strong>.</li>
+        <li>Turn on <strong>Digital Key</strong> as well to unlock and start the car with the phone. The phone needs NFC.</li>
+      </ol>
+      <ul>
+        <li><strong>Near the car</strong> the page says <em>Nearby</em>. Lock and Unlock then go straight to the car over Bluetooth, and
+        <strong>Charge lid</strong> and <strong>Close windows</strong> appear beside them, with a blue outline. Press and hold these too.</li>
+        <li><strong>To unlock</strong>, hold the phone to the door. <strong>To start</strong>, hold it to the dash; when the app asks for the
+        Start PIN, type the one on the car's centre screen.</li>
+      </ul>
+      <p>Keep your key card or fob with you.</p>
+    </main>
+  </div>
+</section>
+
+<section class="panel" id="screen-settings" data-page="page-settings" aria-label="Settings">
+  <div class="guide screen">
+    <div class="phone-shots">
+      <a class="shot" href="img/guide/screen-settings.png"><img src="img/guide/screen-settings.png" alt="Settings, top: Car and Look sections" loading="lazy"></a>
+      <a class="shot" href="img/guide/screen-settings-pages.png"><img src="img/guide/screen-settings-pages.png" alt="Settings: Pages section" loading="lazy"></a>
+      <a class="shot" href="img/guide/screen-settings-storage.png"><img src="img/guide/screen-settings-storage.png" alt="Settings: Logs and files section" loading="lazy"></a>
+      <a class="shot" href="img/guide/screen-settings-sharing.png"><img src="img/guide/screen-settings-sharing.png" alt="Settings: Sharing and About sections" loading="lazy"></a>
+    </div>
+    <main>
+      <h1 id="settings-page">Settings</h1>
+      <p class="meta">The gear in the top bar, or the last page when swiping. Six sections: <strong>CAR</strong>, <strong>LOOK</strong>,
+      <strong>PAGES</strong>, <strong>LOGS AND FILES</strong>, <strong>SHARING</strong> and <strong>ABOUT</strong>. Everything here is
+      off until you turn it on, unless it says otherwise.</p>
+
+      <aside class="callout" id="settings-first-time">
+        <h4>The first time</h4>
+        <ol>
+          <li>Plug the OBD adapter in under the dashboard and switch the car on.</li>
+          <li><strong>Car › Adapter</strong> and pick yours from the list. If it says <em>not paired yet</em>, the app pairs it for you:
+          confirm on the phone; a PIN is usually 1234 or 0000.</li>
+          <li>Tap <strong>Not connected</strong> at the top left to connect.</li>
+          <li>If your car has a CHAdeMO socket, set <strong>Car › Charger port</strong> to CHAdeMO.</li>
+          <li><strong>Logs and files › Folder › Choose folder</strong>, so drives and charges are kept where you can find them.</li>
+          <li>Turn on the pages you want under <strong>Pages</strong>; each adds an icon to the bottom bar.</li>
+        </ol>
+      </aside>
+
+      <h2 id="settings-connecting">Car: adapter and connecting</h2>
+      <p>The app reads the car through a Bluetooth OBD-II adapter (an ELM327 type) in the car's diagnostic socket.
+      <strong>Adapter</strong> lists the Bluetooth devices in range: the likely adapters first, other devices under
+      <em>OTHER DEVICES</em>, each marked <em>Classic</em> or <em>Bluetooth LE</em>. Most Bluetooth LE adapters never pair: pick them
+      here, not in Android's Bluetooth settings. An empty list means switching the car on so the adapter powers up; an OBDLink MX+ is
+      found only after its button has been pressed.</p>
+      <p>The dot at the top left shows the link; tap it to connect or disconnect.</p>
+      <table class="glossary">
+        <thead><tr><th>It says</th><th>What it means</th></tr></thead>
+        <tbody>
+          <tr><td>Connected</td><td>The car is answering and the readings are live.</td></tr>
+          <tr><td>Connecting</td><td>Setting up the adapter; a few seconds.</td></tr>
+          <tr><td>Car asleep</td><td>The adapter is connected but the car is not answering. A parked Honda e switches its
+          modules off within a minute; open a door or switch the car on.</td></tr>
+          <tr><td>Adapter out of reach</td><td>The phone cannot find the adapter: usually the car is off, or the phone is
+          too far away.</td></tr>
+          <tr><td>Not connected</td><td>Not trying. Tap it to connect.</td></tr>
+          <tr><td>Disconnected</td><td>The link failed. See below.</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Connect when the app opens</strong> connects every time you open the app, as if you had tapped it,
+        except after you pressed Disconnect, until the app is closed and opened again.</li>
+        <li><strong>Connect when the car does</strong> (Android 12 or newer) starts reading when the phone joins the
+        car's Bluetooth, with the app closed. Pair the phone with the car as for calls, open the row and choose <strong>Link car</strong>,
+        pick the car as the phone's Bluetooth list names it and confirm. <strong>Forget</strong> unlinks it. To have the route in the
+        drive log on those drives, press <strong>Allow location all the time</strong> and choose that. Reading stops ten minutes after
+        the car goes to sleep, so neither battery is drained overnight.</li>
+        <li><strong>Charger port</strong>: <em>CCS2</em> (World) or <em>CHAdeMO</em> (Japan). With the wrong one, rapid charges still show
+        as DC with their power but the charger's own values stay empty. A change applies the next time the app connects.</li>
+        <li><strong>Vehicle information</strong> and <strong>Fault codes</strong> are described below.</li>
+        <li><strong>The adapter talks to one app at a time.</strong> If Car Scanner, ABRP's own OBD link or the adapter's
+        app has it, this app gets nothing.</li>
+        <li><strong>The odometer reads but the battery stays empty:</strong> some cheap adapters, often sold as "ELM327 v1.5", lose parts of
+        the battery's long replies. The app throws those away rather than show wrong numbers, and says so under the top bar. An OBDLink CX, MX+
+        or LX reads them; a vLinker usually does too.</li>
+        <li><strong>It finds the adapter but never connects:</strong> unplug the adapter for about ten seconds and plug it
+        back in. Some adapters stop accepting anyone after a connection was cut off, while still showing up in the
+        list.</li>
+      </ul>
+
+      <h2 id="settings-vehicle">Vehicle information and fault codes</h2>
+      <p><strong>Vehicle information</strong> has two tabs. <strong>CAR</strong> shows the brake-fluid warning when the level is low, the
+      <strong>SERVICE</strong> minder, the speedometer's error worked out from steady driving, the battery's health and capacity,
+      the figures the battery stores for its cell-sensing harness (fixed values, not measurements) and lifetime counters.
+      <strong>MODULES</strong> holds the sheet of the car's identity as its modules report it: the VIN, each module's
+      part, software and serial numbers. Press <strong>Read from car</strong> once while connected; the sheet is kept afterwards.
+      <strong>Export as .txt</strong> saves all of it, for a dealer or your own records. <strong>Export anonymised .txt</strong> keeps each
+      module's software version and the VIN with the car's serial starred out, enough to tell the model year but not the car: the one to
+      post on a forum.</p>
+      <p><strong>Fault codes</strong> shows the codes stored in each module, with a description where one is known. Press <strong>Read
+      fault codes</strong> while connected. It cannot clear or turn off fault codes.</p>
+
+      <h2 id="settings-look">Look</h2>
+      <ul>
+        <li><strong>Theme and colours</strong> opens its own page: <strong>MODE</strong> Auto, Dark (the default) or Light (Auto follows
+        the phone's own light and dark setting, and on the car's screen it follows the car, which knows when the headlamps are on);
+        the <strong>APP COLOUR</strong>; one colour per reading, the same on every screen, with dark and light each keeping their own;
+        <strong>Min / avg / max line</strong> to hide the small line under a tile's number; <strong>Map style</strong> for every map in the app;
+        and <strong>Reset all to defaults</strong>.</li>
+        <li><strong>Columns in portrait / landscape</strong>: how many tiles fit across the dashboard; Auto picks from the screen.
+        <strong>Rows in portrait / landscape</strong>: how many rows fill the screen; a standard tile takes two, so 12 rows are 6 tiles high. Fewer rows make
+        taller tiles, more rows fit more of them: a short tile first drops its min / avg / max line, then puts the unit beside the
+        number, then draws the number smaller. In a very low tile a name, a title or a bar can give way, the number is never cut.
+        If the tiles get too small to read, set fewer rows. A longer layout scrolls. The number for landscape also counts on the car's screen: set it to 10 and 10 rows fit there.</li>
+        <li><strong>Units</strong>: consumption in kWh/100km (the default), km/kWh, mi/kWh or kWh/100mi; the last two also switch distances
+        and speeds to miles. It applies everywhere, except a dashboard tile that has been given its own unit in the editor.</li>
+        <li><strong>Altitude</strong>: <em>Sea level</em> (as maps and other apps show it) or the raw GPS <em>WGS84 ellipsoid</em>, which
+        reads some tens of metres higher.</li>
+        <li><strong>Keep the screen on</strong> while the car is answering; the phone sleeps again when the car sleeps or the link drops.
+        For a phone in a cradle, not in a pocket.</li>
+        <li><strong>Prioritize screen data</strong> reads only what the open screen shows, so it updates faster. The other screens, the drive
+        log, ABRP and the car's screen get nothing new meanwhile, and an (i) in the top bar says when that is happening. Off by default.</li>
+      </ul>
+
+      <h2 id="settings-pages">Pages</h2>
+      <p>Each switch adds an icon to the bottom bar and a stop when swiping, in the order of the switches. Press and hold an icon, then
+      drag, to move it.</p>
+      <ul>
+        <li><strong>Battery health</strong> (<a href="#page-battery">Battery health</a>). While it is open the battery is the only
+        thing asked for, so the dashboard's own readings pause, unless the car's screen is showing them or the drive log is on.</li>
+        <li><strong>Charging</strong> (<a href="#page-charging">Charging</a>). Costs nothing: it is built from readings
+        the app takes anyway.</li>
+        <li><strong>TPMS</strong> (<a href="#page-tyres">TPMS</a>). Reads the wheel speeds while the page is open, and in the background
+        once your pressures are entered; takes effect on the next connection.</li>
+        <li><strong>Drive log</strong> (<a href="#page-drive-log">Drive log</a>) records each drive as a GPX file. Needs
+        location allowed.</li>
+        <li><strong>My Honda</strong> (<a href="#page-myhonda">My Honda</a>) shows what the car last reported to Honda's servers, the ones the My Honda+ app reads, even
+        when the adapter is out of reach. Once it is on, <strong>My Honda settings</strong> appears for signing in (<em>Signed in</em> / <em>Not signed in</em>).</li>
+      </ul>
+
+      <h2 id="settings-storage">Logs and files</h2>
+      <ul>
+        <li><strong>Folder</strong>: open the row and <strong>Choose folder</strong> (later <strong>Change folder</strong>) to pick a folder on
+        the phone for drives (GPX), saved charges and exports. A file is written privately while it is recorded, then copied into the
+        folder and checked once it is finished. Without a folder, logs stay in the app's private storage; you can still share them, but a
+        file manager will not show them. <strong>Open folder</strong> shows it, <strong>Forget</strong> lets go of it, <strong>Move
+        logs</strong> brings older private logs across.</li>
+        <li><strong>Save charging sessions</strong> (shown when Charging is on) keeps each charge as its own CSV file, listed on the
+        Charging page.</li>
+        <li><strong>Extended driving data</strong> (shown when Drive log is on) adds the dash's charge, odometer, temperatures, range,
+        battery health and the right line's 96 cell voltages to each point: about 10 MB an hour, from the next app start.</li>
+        <li><strong>Raw log</strong> and <strong>Share raw logs</strong>: every reply from the car, for the developer. Only when asked. The
+        files are large, so turn it off when done.</li>
+        <li><strong>Delete logs over 30 days</strong> (shown once a folder is chosen) removes drives and charges over 30 days old each
+        time the app starts. With Drive upload on, only once they are in Drive, which keeps its copies; with it off they are gone for good.</li>
+        <li><strong>Export settings</strong> saves the app's settings to a file; <strong>Import settings</strong> reads one back. Use it
+        when moving to a new phone or reinstalling.
+          <ul>
+            <li><strong>In the file:</strong> dashboard layouts, theme and colours, units, altitude, charger port, columns and rows,
+            the pages and logs you turned on, keep-screen-on, prioritize, connect-when-the-app-opens, the ABRP settings and the vehicle
+            information sheet.</li>
+            <li><strong>Not in it:</strong> the adapter, the linked car and the storage folder. Pick those again after
+            importing; after a reinstall, choose the folder first.</li>
+            <li><strong>Keep the file private.</strong> It holds your ABRP token and key and the car's VIN.</li>
+          </ul></li>
+        <li><strong>Export dashboard</strong> writes only the tiles and their colours to a new dated file in your folder, to send to another
+        driver. <strong>Import dashboard</strong> picks such a file: tick upright, sideways or both, and the theme colours only if you want
+        the sender's theme too. It replaces only what you ticked and offers to back up first.</li>
+      </ul>
+
+      <h2 id="settings-sharing">Sharing</h2>
+      <ul>
+        <li><strong>Google Drive upload</strong> (only in builds that offer it) copies every log in the folder to a "Honda e logs" folder in
+        your Drive, so they survive losing or resetting the phone. It needs the folder above. The app can see only the files it puts there,
+        nothing else in your Drive. <strong>Upload to Drive now</strong> sends whatever is waiting.</li>
+        <li><strong>A Better Route Planner</strong> opens the ABRP page, below.</li>
+      </ul>
+
+      <h2 id="settings-abrp">ABRP</h2>
+      <p><a href="https://abetterrouteplanner.com" rel="noopener">A Better Route Planner</a> plans a trip with charging
+      stops from your car's charge and consumption. Normally it guesses them from its own model. With <strong>Send live
+      data</strong> on, this app feeds it the car's real readings, so the plan follows how the drive is actually
+      going.</p>
+      <ol>
+        <li>In ABRP, open your car, <strong>Live data</strong>, add a generic connection, and copy its <strong>personal telemetry
+        token</strong>.</li>
+        <li>Create a free <strong>telemetry API key</strong> at abetterrouteplanner.com/home/app/api-keys/telemetry.</li>
+        <li>In <strong>Settings › Sharing › A Better Route Planner</strong> turn <strong>Send live data</strong> on, then paste both into
+        <strong>Personal telemetry token</strong> and <strong>Telemetry API key</strong>.</li>
+      </ol>
+      <p><strong>What is sent,</strong> every 5 seconds by default while the app is connected and the car is awake: charge, power,
+      speed, position, heading and altitude (when location is allowed and <strong>Send the location</strong> is on), whether it is charging, AC or DC, parked or
+      driving, battery health and capacity, pack voltage and current, battery and outside temperature, and the
+      odometer. <strong>Send every</strong> can slow it to 10, 30 or 60 seconds, which means less data but ABRP fits consumption less well. Only to ABRP, and only while the switch is on.</p>
+      <ul>
+        <li><strong>Is it working?</strong> The page says <em>Last sent 12:03:11, accepted</em>, or <em>refused: the car log says why</em>:
+        a wrong token or a missing key.</li>
+        <li><strong>Use this or ABRP's own OBD connection, not both.</strong> The adapter talks to one app at a time.</li>
+      </ul>
+
+      <h2 id="settings-help">About</h2>
+      <p><strong>Questions and answers</strong> is the in-app help. The <strong>?</strong> beside a page's or a section's title opens it
+      at that answer. <strong>Credits</strong> lists the sources and the car model's credit. The version and build are at the foot of
+      the page.</p>
+    </main>
+  </div>
+</section>
+    <dialog class="zoom" aria-label="Widget at full size"><form method="dialog"><button aria-label="Close">×</button></form><img alt=""></dialog>
+    <script>
+      const zoom = document.querySelector('dialog.zoom'), big = zoom.querySelector('img');
+      document.addEventListener('click', e => {
+        const a = e.target.closest('a.shot'); if (!a) return;
+        e.preventDefault(); big.src = a.href; big.alt = a.querySelector('img').alt; zoom.showModal();
+      });
+      zoom.addEventListener('click', () => zoom.close());
+    </script>
+    <script>
+      const panels = [...document.querySelectorAll('.panel')], tabs = [...document.querySelectorAll('.tabs a')];
+      function show() {
+        const id = decodeURIComponent(location.hash.slice(1)), target = id && (document.getElementById(id) || document.querySelector(`[data-page="${id}"]`));
+        const panel = (target && target.closest('.panel')) || panels[0];
+        panels.forEach(p => p.hidden = p !== panel);
+        tabs.forEach(a => a.setAttribute('aria-current', a.hash === '#' + panel.dataset.page ? 'page' : 'false'));
+        if (target && target !== panel) target.scrollIntoView(); else if (target) scrollTo(0, 0);
+      }
+      addEventListener('hashchange', show); addEventListener('load', show); show();
+    </script>
+
+  <aside class="callout disclaimer" role="note">
+    <h4>Decoded, not official</h4>
+    <p>Every reading in the app is decoded by the app itself from what the car sends, worked out from logs of
+    real drives and charges, not from Honda's documentation. A value can be off, mean something slightly
+    different from its label, or simply be wrong. Treat it as a guide: the car's own displays and warnings come
+    first, and anything that matters for safety or a repair is for a Honda dealer to check.</p>
+  </aside>
+
+  <footer>
+    <p>Honda e Dashboard is an independent app. It is not affiliated with, endorsed by or connected to Honda Motor Co., Ltd. "Honda e" is used only to say which car the app reads.</p>
+    <p>For information only. Don't operate your phone while driving.</p>
+    <p><a href="./">Home</a> · <a href="changelog.html">Changelog</a> · <a href="privacy.html">Privacy policy</a></p>
+  </footer>
+</div>
+</body>
+</html>
