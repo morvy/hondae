@@ -359,8 +359,8 @@
     <div class="phone-shots">
       <a class="shot" href="img/guide/screen-battery.png"><img src="img/guide/screen-battery.png" alt="Battery health, Overview tab: health, and range by charge with the car's climate on and off" loading="lazy"></a>
       <a class="shot" href="img/guide/screen-battery-range.png"><img src="img/guide/screen-battery-range.png" alt="Battery health, Overview tab: range by charge with the climate on and off, power limits and mode" loading="lazy"></a>
-      <a class="shot" href="img/guide/screen-battery-cells.png"><img src="img/guide/screen-battery-cells.png" alt="Battery health, Cells tab: the cell grid in the volts view" loading="lazy"></a>
-      <a class="shot" href="img/guide/screen-battery-capacity.png"><img src="img/guide/screen-battery-capacity.png" alt="Battery health, Cells tab: the capacity view" loading="lazy"></a>
+      <a class="shot" href="img/guide/screen-battery-cells.png"><img src="img/guide/screen-battery-cells.png" alt="Right line showing the voltage of all 96 cells" loading="lazy"></a>
+      <a class="shot" href="img/guide/screen-battery-detail.png"><img src="img/guide/screen-battery-detail.png" alt="Cell R27 selected with its voltage and difference from the median" loading="lazy"></a>
       <a class="shot" href="img/guide/screen-battery-history.png"><img src="img/guide/screen-battery-history.png" alt="Battery health, History tab: health over time" loading="lazy"></a>
       <a class="shot" href="img/guide/screen-battery-counts.png"><img src="img/guide/screen-battery-counts.png" alt="Battery health, History tab: what the battery has counted since new" loading="lazy"></a>
       <a class="shot" href="img/guide/screen-battery-parks.png"><img src="img/guide/screen-battery-parks.png" alt="Battery health, History tab: the list of parks" loading="lazy"></a>
@@ -392,7 +392,7 @@
         <li><strong>POWER LIMITS</strong>: the most the battery will give (<strong>DRIVE</strong>) and take back
         (<strong>REGEN</strong>) right now, as a short burst (<strong>PEAK</strong>) and what it can keep up
         (<strong>STEADY</strong>). Both drop when the pack is cold, drive near empty, regen near full. When every module reports
-        reduced power the page says so; steady regen comes back as the pack warms.</li>
+        reduced power, <strong>Regen limited</strong> appears. Steady regen comes back as the pack warms.</li>
         <li><strong>MODE</strong>: the battery's own cold mode. It switches to <em>Cold</em> below about 10 °C on its coldest module and back
         to <em>Normal</em> above 12 °C; while charging it stays Cold until about 22 °C. Only in Cold mode can the car heat the battery, and
         it then limits regen.</li>
@@ -419,29 +419,22 @@
       </aside>
 
       <h2 id="battery-page-cells">Cells</h2>
-      <p>The 96 cells of one line, eight to a row, numbered from the top left. <strong>LINE L</strong> and <strong>LINE R</strong>
-      pick the line. Four buttons under it switch what each cell shows. The <strong>PACK MODULES °C</strong> card below gives the
-      six module temperatures of each line, the hottest in amber, and says <em>cold</em> when the battery limits power until the pack
-      passes about 13 °C.</p>
+      <p>Choose <strong>Left line</strong> or <strong>Right line</strong> to see its 96 cells. Cell 1 is at the top left.
+      Swipe across the grid to change views. Greyed-out views are skipped until readings are available.</p>
+      <p>Tap a cell to open its details below the grid. Use the arrows to check neighbouring cells or tap <strong>×</strong> to close.</p>
       <ul>
-        <li><strong>VOLTS: which cell is highest and lowest right now.</strong> Blue is the lowest, red the highest, and
-        both change with the load. On a healthy pack all 96 of a line are within a few millivolts of each other, so the colours
-        rank the cells; they do not judge them. <strong>LOWEST CELL</strong> and <strong>HIGHEST CELL</strong> name them.</li>
-        <li><strong>MILLIOHMS: each cell's resistance, and this one is a verdict.</strong> Green is normal, under 10 %
-        above the middle of your own pack. Amber, 10 to 25 % above, is worth watching. Deep orange, 25 to 100 %, is a
-        warning. Red, resistance doubled, is the published end-of-life line for a cell. Cells that stand out are listed as cards.
-        The button stays grey until the current has moved by 20 A; a minute of ordinary driving with the page open does it,
-        standing still never will. The whole pack reads higher in the cold and lower when warm, so compare a cell with its
-        neighbours today, not with last week. Cells 9, 21, 33 and every twelfth after them can read high together while the
-        current changes, mostly in the cold. That comes from how the car measures them, so they are not flagged; one of them high
-        on its own still is.</li>
-        <li><strong>CAPACITY: what each cell holds, as the battery has learned it.</strong> Compare the cells with each other
-        rather than reading the number as the pack's size; the app says the scale is still being checked. The smallest cell sets what
-        the whole pack can hold. <strong>SMALLEST</strong>, <strong>LARGEST</strong> and <strong>SPREAD</strong> (in %) sum it up; a
-        few percent between smallest and largest is normal. It is asked for only while this view is open.</li>
-        <li><strong>BALANCING: which cells the battery has had to balance most.</strong> Grey cells keep pace, brighter grey is more;
-        amber to red are balanced less than a typical cell, the ones to look at. The button stays grey until the car's balance counters
-        have been read with this page open.</li>
+        <li><strong>VOLTAGE</strong> highlights the lowest cell in blue and the highest in red. A few millivolts can change
+        the order as you drive. The colours show the ranking within that line.</li>
+        <li><strong>RESISTANCE</strong> shows milliohms (mΩ). Keep the page open during a drive. The app needs a change
+        of at least 20 A to compare cells. The view stays grey until it has enough readings.</li>
+        <li>Compare resistance with nearby cells at the same temperature. Green is less than 10 % above the median,
+        amber starts at 10 %, deep orange at 25 % and red at twice the median. Cells 9, 21, 33 and every twelfth cell
+        after that can briefly read high together. The app ignores that pattern but flags an individual outlier.</li>
+        <li><strong>CAPACITY</strong> shows how much each cell can hold according to the car. Compare cells within the same line.
+        <strong>SPREAD</strong> is the percentage difference between the smallest and largest. Leave this view open to collect the readings.</li>
+        <li><strong>BALANCING</strong> shows how often the battery balances each cell. Brighter grey means more often.
+        Amber and red show cells balanced less than usual. Leave the page open until the counters arrive.</li>
+        <li><strong>PACK MODULES °C</strong> shows six temperatures per line. The hottest module is amber.</li>
       </ul>
       <aside class="callout" id="battery-page-relearn">
         <h4>Every cell suddenly reads far less in CAPACITY</h4>
@@ -453,12 +446,14 @@
 
       <h2 id="battery-page-history">History</h2>
       <ul>
-        <li><strong>HEALTH OVER TIME</strong>: the pack's Ah at each saved charge, against the distance driven, with the rated new
-        capacity as the top line. <strong>LOSS/1000 KM</strong> and the figure 6,000 km ahead follow the average since new until three
-        charges spread over 30 days give a trend of their own. <strong>MEASURED</strong> is what your own charges put in, on the dash's
-        0 to 100 % scale: the middle value of every saved charge that covered at least 30 points and was read from start to finish;
-        <strong>CHARGES USED</strong> counts them. Compare it with the usable part of the pack, not with the 35.5 kWh of the whole
-        pack, and expect it a few percent above: a charge puts in a little more than driving takes back out.</li>
+        <li><strong>HEALTH OVER TIME</strong> plots battery capacity against distance. Tap a point to see the date, distance,
+        capacity reported by the car, charge levels and whether that charge counts towards the measured capacity.</li>
+        <li><strong>MEASURED</strong> uses the median of charges recorded from start to finish with energy added and a gain
+        of at least 30 percentage points. <strong>CHARGES USED</strong> counts those charges.</li>
+        <li>Tap <strong>Export history</strong>, choose <strong>All charges</strong> or <strong>Qualifying only</strong>,
+        then tap <strong>Download CSV</strong> to save the readings.</li>
+        <li><strong>LOSS/1000 KM</strong> and the estimate 6,000 km ahead use the average since new until three charges
+        spanning at least 30 days give a trend of their own.</li>
         <li><strong>CHARGES SINCE NEW</strong>: the battery's own count, so charges from before you had the app are in it. How many were AC and
         DC, the hours, and the share that started under 20 % (<strong>STARTED LOW</strong>) or ended over 90 % (<strong>ENDED HIGH</strong>). Many
         DC charges, or many that end nearly full, age a battery faster.</li>
@@ -513,8 +508,9 @@
 <section class="panel" id="screen-charging" data-page="page-charging" aria-label="Charging">
   <div class="guide screen">
     <div class="phone-shots">
-      <a class="shot" href="img/guide/screen-charging-live.png"><img src="img/guide/screen-charging-live.png" alt="Charging page during a charge: state of charge, power, time to 80 %" loading="lazy"></a>
-      <a class="shot" href="img/guide/screen-charging-history.png"><img src="img/guide/screen-charging-history.png" alt="Charging page after a charge, saved charges grouped by month" loading="lazy"></a>
+      <a class="shot" href="img/guide/screen-charging-live.png"><img src="img/guide/screen-charging-live.png" alt="Power and pack temperature during an AC charge" loading="lazy"></a>
+      <a class="shot" href="img/guide/screen-charging-history.png"><img src="img/guide/screen-charging-history.png" alt="Last charge with energy supplied, difference and percentage stored" loading="lazy"></a>
+      <a class="shot" href="img/guide/screen-charging-efficiency.png"><img src="img/guide/screen-charging-efficiency.png" alt="Monthly AC and DC efficiency with the number of matched charges" loading="lazy"></a>
     </div>
     <main>
       <h1 id="charging-page">Charging</h1>
@@ -529,26 +525,27 @@
         with the clock time it should be done. Past 80 the target becomes 100 %. They come from how fast the charge rose over the last
         5 minutes and say <em>estimating</em> until there is enough to go on. The car's own limit is not sent over the diagnostic port,
         so this is the app's estimate.</li>
-        <li><strong>AVERAGE</strong> (kWh added over the time so far), <strong>ENERGY TO 80</strong>, <strong>INLET</strong> (the
-        socket's temperature; two numbers when one pin runs hotter), and once the app can tell, <strong>FROM WALL</strong> (or
-        <strong>FROM STATION</strong> on DC) and <strong>LOSS</strong>. If the inlet gets hot the page says to check the plug, the cable
-        and the socket.</li>
-        <li><strong>The car says the bulk charge is complete</strong> appears once the car's own bulk phase is over; expect it to
-        charge slower to the end.</li>
-        <li>Under the curve: <strong>VOLTAGE</strong>, <strong>CURRENT</strong> and <strong>CAR SAYS</strong>, the car's own time to full.
-        <strong>CHARGE DETAILS</strong> shows what the station offers, what the car asks for and <strong>LIMITED BY</strong> (station or
-        car). On a DC charge <strong>WHO LIMITS IT</strong> shows charger max, what the car asks for and what is delivered.</li>
+        <li><strong>AVERAGE</strong> shows average power so far. <strong>ENERGY TO 80</strong> estimates how many kWh are still needed.</li>
+        <li><strong>FROM WALL</strong> on AC or <strong>FROM STATION</strong> on DC shows energy supplied.
+        <strong>STORED</strong> shows the percentage that reached the battery. <strong>DIFFERENCE</strong> includes
+        charging losses and energy used for things like pack heating.</li>
+        <li><strong>AC CURRENT</strong> compares the station’s offer with the car’s request. On DC, <strong>WHO LIMITS IT</strong>
+        also shows the current delivered. <strong>LIMITED BY</strong> needs fresh readings to identify the car or station.</li>
+        <li>Below the curve, check battery <strong>VOLTAGE</strong> and <strong>CURRENT</strong>. <strong>CAR SAYS</strong> is the car’s estimate of time to full.</li>
+        <li><strong>INLET</strong> shows the socket temperature. If it gets hot, check the plug, cable and socket.</li>
         <li><strong>LEFT / RIGHT LINES</strong>, <strong>PACK MODULES °C</strong> and <strong>PACK THERMAL</strong>: the pack's two halves
         side by side (amber where they differ), the module temperatures with the hottest in amber, and the coolant, pump and fan. A flame
         and a heater figure mean part of the power is heating the pack, not filling it; nothing to do.</li>
       </ul>
       <h2 id="charging-page-curve">The power curve</h2>
-      <p>Power into the battery against charge time, or against charge level with <strong>SOC</strong>. A solid line
-      is what the app read; a dashed line is a stretch where nobody was reading, filled in at an estimated power, and the chip
-      says <strong>estimated</strong>. A dashed upright line marks where the car said bulk charge complete. Under it, while charging,
-      <strong>HIGHEST CELL</strong> follows the fullest cell with the car's charge target and cell limit dashed: near full the
-      car slows the charge to keep that cell under them. A weak cell shows first during a charge, running higher than the rest.
-      A dropout of up to 5 minutes, or an app restart, carries on the same charge. A longer gap, or a charge that
+      <p>Choose <strong>TIME</strong> or <strong>SOC</strong> to plot power against time or charge level.
+      Tap or drag along the curve to read a point. Tap the last point to follow the live charge again.</p>
+      <p>Choose <strong>PACK °C</strong>, <strong>HIGH CELL V</strong> or <strong>INLET °C</strong> to compare power with
+      pack temperature, highest cell voltage or inlet temperature. Gaps mean the car had no fresh reading.
+      A saved charge without those readings shows power alone.</p>
+      <p>Dashed power is an estimate. A vertical dashed line marks the end of bulk charging.
+      Horizontal dashes in the cell view mark the car’s voltage targets.</p>
+      <p>A dropout of up to 5 minutes, or an app restart, carries on the same charge. A longer gap, or a charge that
       starts lower than the last one ended, starts a new one. A charge with the car switched off is kept for up to a week and finished
       when you next switch it on.</p>
       <h2 id="charging-page-after">After a charge</h2>
@@ -557,9 +554,11 @@
       highest temperature, the pack's temperature from start to end, how long it was heated, and what the station offered. A chip
       says <strong>Not reading the car</strong> or <strong>Cable in</strong>. With nothing saved yet it says it fills while the car takes a charge.</p>
       <h2 id="charging-page-saved">Saved charges</h2>
-      <p>Charges are listed under <strong>SAVED CHARGES</strong>, newest first, grouped by month. A month's line shows its charges
-      and how many were deleted; tap it to fold the month. Open months show ENERGY, AC and DC in kWh. Each charge shows when it ran,
-      the kWh, how long, average and peak kW, an AC or DC chip, and the charge from and to. Turn on
+      <p>Tap a month to open or close it. Tap its <strong>ENERGY / AC / DC</strong> totals to expand
+      <strong>EFFICIENCY</strong>. Tap again to hide it.</p>
+      <p>Compare the energy supplied and stored for AC and DC. <strong>Matched</strong> counts complete charges with
+      both readings and no estimated sections. A charge can count towards the month’s energy without counting towards efficiency.</p>
+      <p>Each charge shows when it ran, the kWh, duration, average and peak power, AC or DC and the start and end charge levels. Turn on
       <strong>Settings › Logs and files › Save charging sessions</strong> (it appears once the Charging page is on) so each charge is
       kept as its own file. Tap a charge to draw it on the curve, tap again to go back. The three dots on a row open
       <strong>Share</strong>, <strong>Edit</strong> and <strong>Delete</strong>. <strong>Edit</strong> corrects the start, the end and

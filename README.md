@@ -10,6 +10,10 @@ Honda e Dashboard is an independent app, not affiliated with Honda Motor Co., Lt
 
 ## Changelog
 
+### 2.11.2 - 1 January 2027
+
+Switch between the left and right battery lines, swipe the grid to change views and tap a cell for details. Tap a battery history point or export all charges or qualifying samples as CSV. Drag along a charge curve to compare power with pack temperature, inlet temperature or highest cell voltage. See energy supplied and stored per charge. Tap a month’s energy totals for AC and DC efficiency. New indicators show reduced regen and whether the car or station limits charging.
+
 ### 2.11.1 - 26 December 2026
 
 Drive log: a month's energy and consumption now count regen, as each drive's own figure does, so they read lower. A drive's page has a table of where the energy went: drive, aux (cabin climate, 12 V, pack heating) and regen apart, in kWh and per 100 km. It also shows where cruise control was on. TPMS compares left and right tyres by finer wheel counters, with fewer false oranges; press "I've set the pressures again" once to switch it on.
